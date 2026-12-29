@@ -1,0 +1,114 @@
+---
+// Propuesta visual para revisar. No está enlazada desde el sitio ni forma parte de él.
+import '../../propuesta/propuesta.css';
+import { Image } from 'astro:assets';
+import Icono from '../../componentes/Icono.astro';
+import Pixel from '../../propuesta/Pixel.astro';
+import { logros, parrafos, perfil, proyectos } from '../../lib/contenido.ts';
+import { fechaLarga, IDIOMAS, rutasPorIdioma, traductor, type Idioma, type Texto } from '../../lib/idiomas.ts';
+
+export const getStaticPaths = rutasPorIdioma;
+const { idioma: i } = Astro.props as { idioma: Idioma };
+const t = traductor(i);
+const p = await perfil();
+const l = (await logros()).filter((x) => x.data.destacado);
+const y = (await proyectos()).filter((x) => x.data.destacado);
+const CORTO: Texto = { es: 'ES', en: 'EN', ja: '日本語' };
+const T = {
+  yo: [{ es: '¿Quién', en: 'Who', ja: '自己' }, { es: 'soy?', en: 'am I?', ja: '紹介' }],
+  pro: [{ es: 'Proyectos', en: 'Featured', ja: '主な' }, { es: 'destacados', en: 'projects', ja: 'プロジェクト' }],
+  log: [{ es: 'Logros y', en: 'Awards and', ja: '受賞・' }, { es: 'reconocimientos', en: 'recognitions', ja: '実績' }],
+  hab: [{ es: 'Con qué', en: 'What I', ja: '技術' }, { es: 'trabajo', en: 'work with', ja: 'スキル' }],
+} satisfies Record<string, [Texto, Texto]>;
+const CLAVES: { icono: string; titulo: Texto; texto: Texto }[] = [
+  { icono: 'premio', titulo: { es: 'Premio Estatal de la Juventud 2026', en: 'State Youth Award 2026', ja: '2026年プエブラ州青年賞' }, texto: { es: 'Innovación Tecnológica, Puebla', en: 'Technological Innovation, Puebla', ja: '技術革新部門' } },
+  { icono: 'torii', titulo: { es: 'Formación en Osaka', en: 'Training in Osaka', ja: '大阪での研修' }, texto: { es: 'Mirai Innovation Research Institute, 2024', en: 'Mirai Innovation Research Institute, 2024', ja: 'Mirai Innovation Research Institute、2024年' } },
+  { icono: 'medalla', titulo: { es: 'Ganador nacional ANUIES4MX', en: 'ANUIES4MX national winner', ja: '全国大会ANUIES4MX 受賞' }, texto: { es: 'De unas 400 postulaciones, 2024', en: 'From about 400 applications, 2024', ja: '応募約400件、2024年' } },
+  { icono: 'birrete', titulo: { es: 'Mejor promedio de la generación', en: 'Highest GPA of the class', ja: '最優秀の成績で修了' }, texto: { es: 'Universidad Tecnológica de Puebla, 2025', en: 'Universidad Tecnológica de Puebla, 2025', ja: 'プエブラ工科大学、2025年' } },
+];
+// Niveles que ya mostraba el sitio anterior. Lo que no tiene nivel solo sale en la vista sin niveles.
+const NIVEL: Record<string, Texto> = { alto: { es: 'Avanzado', en: 'Advanced', ja: '上級' }, medio: { es: 'Intermedio', en: 'Intermediate', ja: '中級' }, bajo: { es: 'Principiante', en: 'Beginner', ja: '初級' } };
+const HABILIDADES: [string, string?][] = [['AWS', 'alto'], ['Linux', 'alto'], ['Terraform', 'medio'], ['Docker', 'medio'], ['Python', 'medio'], ['Kubernetes', 'bajo'], ['TypeScript'], ['GitHub Actions'], ['Polars'], ['MongoDB'], ['Raspberry Pi'], ['ESP32']];
+const REVISAR = [
+  ['Estación', 'estacion', [['primavera', 'Primavera'], ['verano', 'Verano'], ['otono', 'Otoño'], ['invierno', 'Invierno']]],
+  ['Modo oscuro', 'noche', [['negro', 'Negro'], ['azul', 'Azul']]],
+  ['Personaje', 'personaje', [['nuevo', 'Mikan'], ['oficina', 'Oficina']]],
+  ['Habilidades', 'nivel', [['si', 'Con nivel'], ['no', 'Solo íconos']]],
+] as const;
+---
+<!doctype html>
+<html lang={i}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Propuesta de diseño | foor.dev</title>
+    <meta name="description" content="Propuesta de diseño para foor.dev, en revisión." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/propuesta-tema.js"></script>
+  </head>
+  <body>
+    <aside class="revision" lang="es" aria-label="Opciones para revisar la propuesta"><div class="ancho">
+      {REVISAR.map(([titulo, clave, ops]) => <fieldset><legend>{titulo}</legend>{ops.map(([v, n]) => <button type="button" data-pon={`${clave}=${v}`} aria-pressed="false">{n}</button>)}</fieldset>)}
+    </div></aside>
+    <header class="ancho">
+      <a class="marca" href={`/propuesta/${i}/`}>foor.dev</a>
+      <nav aria-label={t('menu')}><a href="#yo">{t('sobreMi')}</a><a href="#proyectos">{t('proyectos')}</a><a href="#logros">{t('logros')}</a></nav>
+      <div class="util">
+        {IDIOMAS.map((o) => <a href={`/propuesta/${o}/`} lang={o} aria-current={o === i ? 'true' : undefined}>{CORTO[o]}</a>)}
+        <button type="button" data-tema-boton aria-pressed="false"><span class="oculto">{({ es: 'Modo oscuro', en: 'Dark mode', ja: 'ダークモード' })[i]}</span><span class="luna"><Icono nombre="moon" /></span><span class="sol"><Icono nombre="sun" /></span></button>
+      </div>
+    </header>
+    <main>
+      <section class="heroe">
+        <canvas aria-hidden="true"></canvas>
+        <div class="ancho">
+          <Image src={p.foto} alt="" width={240} height={240} fit="cover" position="top" loading="eager" />
+          <h1>{p.nombre[i]}</h1>
+          <p class="papel">{p.papel[i]}</p>
+          <p class="frase">{p.frase[i]}</p>
+          <p class="acciones"><a class="boton" data-tapa href={`mailto:${p.correo}`}><Icono nombre="mail" />{t('escribir')}</a>{p.redes.slice(0, 2).map((r) => <a href={r.url}>{r.nombre}</a>)}</p>
+        </div>
+        <p class="sekki"><b lang="ja" data-kanji></b><span data-glosa></span></p>
+        <button class="pausa" type="button" data-pausa aria-pressed="false"><span class="oculto">{({ es: 'Pausar la animación', en: 'Pause animation', ja: 'アニメーションを止める' })[i]}</span><span class="pause"><Icono nombre="pause" /></span><span class="play"><Icono nombre="play" /></span></button>
+      </section>
+
+      <section class="ancho yo" id="yo">
+        <div><h2><span class="uno">{T.yo[0][i]}</span>{i !== 'ja' && ' '}<span class="dos">{T.yo[1][i]}</span></h2>{parrafos(p.biografia[i]).map((x) => <p>{x}</p>)}</div>
+        <ul class="claves">{CLAVES.map((c) => <li><Pixel nombre={c.icono} lado={48} /><div><h3>{c.titulo[i]}</h3><p>{c.texto[i]}</p></div></li>)}</ul>
+      </section>
+
+      <section class="ancho" id="proyectos">
+        <div class="titulo"><h2><span class="uno">{T.pro[0][i]}</span>{i !== 'ja' && ' '}<span class="dos">{T.pro[1][i]}</span></h2></div>
+        <ul class="proyectos">{y.map((f) => f.collection === 'proyectos' && (
+          <li>
+            <Image src={f.data.foto.archivo} alt="" width={720} height={450} fit="cover" />
+            <p class="dato"><b>{t(f.data.estado)}</b> · {fechaLarga(f.data.fecha, i)}</p>
+            <h3><a href={`/${i}/projects/${f.id}/`}>{f.data.titulo[i]}</a></h3>
+            <p>{f.data.resumen[i]}</p>
+            <p class="tec">{f.data.tecnologias.slice(0, 4).join(' · ')}</p>
+          </li>
+        ))}</ul>
+        <p class="mas"><a href={`/${i}/projects/`}>{t('verProyectos')} <Icono nombre="arrow-right" /></a></p>
+      </section>
+
+      <section class="ancho" id="logros">
+        <div class="titulo"><h2><span class="uno">{T.log[0][i]}</span>{i !== 'ja' && ' '}<span class="dos">{T.log[1][i]}</span></h2></div>
+        <ul class="logros">{l.map((f) => (
+          <li>
+            <Image src={f.data.foto.archivo} alt="" width={560} height={350} fit="cover" />
+            <div><p class="dato"><b>{fechaLarga(f.data.fecha, i)}</b></p><h3><a href={`/${i}/achievements/${f.id}/`}>{f.data.titulo[i]}</a></h3><p>{f.data.resumen[i]}</p></div>
+          </li>
+        ))}</ul>
+        <p class="mas"><a href={`/${i}/achievements/`}>{t('verLogros')} <Icono nombre="arrow-right" /></a></p>
+      </section>
+
+      <section class="ancho" id="habilidades">
+        <div class="titulo"><h2><span class="uno">{T.hab[0][i]}</span>{i !== 'ja' && ' '}<span class="dos">{T.hab[1][i]}</span></h2></div>
+        <ul class="habilidades">{HABILIDADES.map(([n, v]) => <li class:list={[!v && 'sin']}><Pixel nombre={n} lado={64} />{n}{v && <span class={v}>{NIVEL[v]![i]}</span>}</li>)}</ul>
+      </section>
+    </main>
+    <footer class="ancho"><p>{p.nombre[i]}</p><ul><li><a href={`mailto:${p.correo}`}>{p.correo}</a></li>{p.redes.map((r) => <li><a href={r.url}>{r.nombre}</a></li>)}</ul></footer>
+    <script src="../../propuesta/cliente.ts"></script>
+  </body>
+</html>

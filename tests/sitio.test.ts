@@ -34,7 +34,7 @@ describe.each(htmls)('%s', (ruta) => {
 
   test('nada que la CSP bloquee', () => {
     expect(html).not.toMatch(/<style|\sstyle="|\son[a-z]+="|javascript:/i);
-    for (const [, atributos] of html.matchAll(/<script([^>]*)>/g)) expect(atributos).toMatch(/src="\/activos\/|application\/ld\+json/);
+    for (const [, atributos] of html.matchAll(/<script([^>]*)>/g)) expect(atributos).toMatch(/src="\/(?!\/)|application\/ld\+json/);
     expect(html).not.toMatch(/<iframe/);
   });
 

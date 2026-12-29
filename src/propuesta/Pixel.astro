@@ -1,0 +1,6 @@
+---
+import { trazo } from './iconos.ts';
+interface Props { nombre: string; lado?: number }
+const { nombre, lado = 48 } = Astro.props;
+---
+<svg class="pixel" viewBox="0 0 16 16" width={lado} height={lado} shape-rendering="crispEdges" aria-hidden="true"><path class="suave" d={trazo(nombre, 'o')} /><path d={trazo(nombre, 'X')} /></svg>
