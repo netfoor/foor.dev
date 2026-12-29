@@ -1,0 +1,29 @@
+sello: "00dd35a1900c"
+fecha: "2024-08"
+destacado: true
+orden: 3
+titulo: { es: Ganador nacional del reto ANUIES4MX, en: National winner of the ANUIES4MX challenge, ja: 全国大会ANUIES4MX 受賞 }
+otorga: { es: ANUIES y Mirai Innovation Research Institute, en: ANUIES and Mirai Innovation Research Institute, ja: ANUIES・Mirai Innovation Research Institute }
+resumen:
+  es: De unas 400 postulaciones hubo 25 finalistas y 20 ganadores, que nos formamos en Japón.
+  en: From about 400 applications, 25 finalists and 20 winners were chosen; the winners trained in Japan.
+  ja: 約400名の応募から25名が最終選考に進み、選ばれた20名の受賞者が日本で研修を受けました。
+cuerpo:
+  es: |
+    ANUIES4MX es un reto de innovación tecnológica para el bien social dirigido a universitarios de todo México. La final fue una semana de trabajo en Valle de Bravo.
+
+    Ahí desarrollé en equipo SmartWaste Vision, un sistema que clasifica residuos con visión por computadora y sensores.
+  en: |
+    ANUIES4MX is a technology innovation challenge for social good, open to university students across Mexico. The final was a week of work in Valle de Bravo.
+
+    There, my team and I developed SmartWaste Vision, a system that classifies waste with computer vision and sensors.
+  ja: |
+    ANUIES4MXは、メキシコ全国の大学生を対象とした、社会に役立つ技術革新の大会です。最終選考はバジェ・デ・ブラボで1週間にわたって行われました。
+
+    そこでチームとともに、画像認識とセンサーでごみを分類するシステム「SmartWaste Vision」を開発しました。
+foto:
+  archivo: ../../medios/anuies-2024/ganador.webp
+  alt: { es: Fortino con su gafete frente al fondo de ANUIES4MX 2024, en: Fortino with his badge in front of the ANUIES4MX 2024 backdrop, ja: ANUIES4MX 2024の背景幕の前に立つフォルティーノ }
+galeria:
+  - archivo: ../../medios/anuies-2024/jurado.webp
+    alt: { es: El equipo presenta su prototipo en el escenario, en: The team presents its prototype on stage, ja: 壇上で試作品を発表するチーム }

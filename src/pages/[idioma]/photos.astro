@@ -1,0 +1,36 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../plantillas/Base.astro';
+import Icono from '../../componentes/Icono.astro';
+import { galeria } from '../../lib/contenido.ts';
+import { rutasPorIdioma, traductor, type Idioma } from '../../lib/idiomas.ts';
+
+export const getStaticPaths = rutasPorIdioma;
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = traductor(idioma);
+const grupos = await Promise.all((await galeria()).map(async (g) => ({
+  ...g, fotos: await Promise.all(g.fotos.map(async (f) => ({ ...f, grande: (await getImage({ src: f.archivo, width: Math.min(1600, f.archivo.width) })).src }))),
+})));
+---
+<Base idioma={idioma} ruta="photos/" titulo={t('fotos')}>
+  <section class="ancho lista">
+    <h1>{t('fotos')}</h1>
+    {grupos.map((g) => (
+      <section class="bloque">
+        <h2>{g.titulo[idioma]}</h2>
+        <ul class="mosaico">
+          {g.fotos.map((f) => (
+            <li><a href={f.grande} data-foto><Image src={f.archivo} alt="" widths={[320, 480, 720]} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 45vw" /><span>{f.pie[idioma]}</span></a></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+  <dialog class="visor" aria-label={t('fotos')}>
+    <figure><img alt="" /><figcaption></figcaption></figure>
+    <button type="button" data-mover="-1" title={t('anterior')}><span class="oculto">{t('anterior')}</span><Icono nombre="arrow-left" /></button>
+    <button type="button" data-mover="1" title={t('siguiente')}><span class="oculto">{t('siguiente')}</span><Icono nombre="arrow-right" /></button>
+    <button type="button" data-cerrar title={t('cerrar')}><span class="oculto">{t('cerrar')}</span><Icono nombre="x" /></button>
+  </dialog>
+  <script src="../../guiones/galeria.ts"></script>
+</Base>

@@ -1,0 +1,32 @@
+sello: "885b321fcaea"
+fecha: "2024-08"
+orden: 5
+estado: prototipo
+titulo: { es: SmartWaste Vision, en: SmartWaste Vision, ja: SmartWaste Vision }
+resumen:
+  es: Clasificación de residuos con visión por computadora y sensores, hecha en una semana para ANUIES4MX.
+  en: Waste classification with computer vision and sensors, built in one week for ANUIES4MX.
+  ja: 画像認識とセンサーによるごみの分類システム。ANUIES4MXのために1週間で製作しました。
+papel: { es: Desarrollo en equipo, en: Team development, ja: チームでの開発 }
+tecnologias: [Python, Flask, MongoDB, Raspberry Pi]
+cuerpo:
+  es: |
+    Una cámara identifica el tipo de residuo y los sensores miden qué tan lleno está el contenedor. Una página web muestra los datos y ayuda a aprender a separar la basura.
+
+    Presentamos el prototipo funcionando ante un jurado de academia, gobierno e industria en Valle de Bravo.
+  en: |
+    A camera identifies the type of waste and sensors measure how full the bin is. A web page shows the data and helps people learn to sort their waste.
+
+    We presented the working prototype to a jury from academia, government and industry in Valle de Bravo, Mexico.
+  ja: |
+    カメラがごみの種類を識別し、センサーが容器のたまり具合を測ります。Webページでデータを表示し、分別の学習にも役立てます。
+
+    バジェ・デ・ブラボで、大学・政府・産業界の審査員に実際に動く試作品を発表しました。
+foto:
+  archivo: ../../medios/anuies-2024/mentoria.webp
+  alt: { es: El equipo recibe asesoría frente a una computadora, en: The team gets advice in front of a laptop, ja: ノートパソコンの前で助言を受けるチーム }
+videos:
+  - tipo: youtube
+    id: v8jxHKG31W4
+    titulo: { es: Demostración del prototipo, en: Prototype demo, ja: 試作品のデモ }
+    portada: ../../medios/anuies-2024/demo.webp

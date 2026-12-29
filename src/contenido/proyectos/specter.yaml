@@ -1,0 +1,32 @@
+sello: "7e903fa3a0b7"
+fecha: "2026-10"
+orden: 4
+estado: prototipo
+titulo: { es: Specter, en: Specter, ja: Specter }
+resumen:
+  es: Prototipo de plataforma legal para encontrar abogados y seguir un asunto en un solo lugar.
+  en: Prototype of a legal platform to find lawyers and follow a case in one place.
+  ja: 弁護士探しから案件の管理までを一か所で行える、法律サービスのプロトタイプ。
+papel: { es: Desarrollo, en: Development, ja: 開発 }
+tecnologias: [React, TypeScript, AWS Amplify, Amazon Bedrock]
+cuerpo:
+  es: |
+    Una persona describe su problema, compara abogados y sigue su expediente con chat y documentos. Un asistente con inteligencia artificial orienta y clasifica el asunto, sin sustituir a un abogado.
+
+    Es una demostración con datos ficticios: no hay que ingresar información real.
+  en: |
+    A person describes a problem, compares lawyers and follows the case with chat and documents. An artificial intelligence assistant guides the user and classifies the matter, without replacing a lawyer.
+
+    It is a demo with fictional data: do not enter real information.
+  ja: |
+    利用者は困りごとを説明し、弁護士を比較し、チャットや書類で案件の進み具合を確認できます。人工知能のアシスタントが案内と案件の分類を行いますが、弁護士の代わりになるものではありません。
+
+    架空のデータを使ったデモです。実際の情報は入力しないでください。
+foto:
+  archivo: ../../medios/specter/sitio.webp
+  alt: { es: Página principal de Specter, en: Specter home page, ja: Specterのトップページ }
+enlaces:
+  - url: https://specter.foor.dev
+    texto: { es: Ver la demostración, en: See the demo (in Spanish), ja: デモを見る（スペイン語） }
+  - url: https://github.com/netfoor/specter
+    texto: { es: Código en GitHub, en: Code on GitHub, ja: GitHubのソースコード }

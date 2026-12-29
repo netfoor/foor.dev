@@ -1,0 +1,17 @@
+---
+import Base from '../../../plantillas/Base.astro';
+import Tarjeta from '../../../componentes/Tarjeta.astro';
+import { logros } from '../../../lib/contenido.ts';
+import { rutasPorIdioma, traductor, type Idioma } from '../../../lib/idiomas.ts';
+
+export const getStaticPaths = rutasPorIdioma;
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = traductor(idioma);
+const fichas = await logros();
+---
+<Base idioma={idioma} ruta="achievements/" titulo={t('logros')}>
+  <section class="ancho lista">
+    <h1>{t('logros')}</h1>
+    <ul class="logros">{fichas.map((f) => <Tarjeta ficha={f} idioma={idioma} nivel="h2" />)}</ul>
+  </section>
+</Base>

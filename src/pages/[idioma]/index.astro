@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../plantillas/Base.astro';
+import Credenciales from '../../componentes/Credenciales.astro';
+import Escena from '../../componentes/Escena.astro';
+import Herramientas from '../../componentes/Herramientas.astro';
+import Icono from '../../componentes/Icono.astro';
+import Logo from '../../componentes/Logo.astro';
+import Tarjeta from '../../componentes/Tarjeta.astro';
+import { logros, parrafos, perfil, proyectos } from '../../lib/contenido.ts';
+import { rutasPorIdioma, traductor, type Idioma } from '../../lib/idiomas.ts';
+
+export const getStaticPaths = rutasPorIdioma;
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = traductor(idioma);
+const p = await perfil();
+const l = (await logros()).filter((x) => x.data.destacado);
+const y = (await proyectos()).filter((x) => x.data.destacado);
+---
+<Base idioma={idioma} ruta="">
+  <Escena sekki>
+    <Image src={p.foto} alt={p.nombre[idioma]} width={240} height={240} fit="cover" position="top" loading="eager" fetchpriority="high" />
+    <h1>{p.nombre[idioma]}</h1>
+    <p class="papel">{p.papel[idioma]}</p>
+    <p class="frase">{p.frase[idioma]}</p>
+    <p class="acciones"><a href={`mailto:${p.correo}`}><Icono nombre="mail" />{t('escribir')}</a>{p.redes.slice(0, 2).map((r) => <a href={r.url} rel="me"><Logo nombre={r.nombre} />{r.nombre}</a>)}</p>
+  </Escena>
+  <section class="ancho yo">
+    <div>
+      <h2>{t('sobreMi')}</h2>
+      {parrafos(p.biografia[idioma]).map((x) => <p>{x}</p>)}
+      <p class="mas"><a href={`/${idioma}/about/`}>{t('verMas')} <Icono nombre="arrow-right" /></a></p>
+    </div>
+    <ul class="claves">{p.claves.map((c) => <li><Icono nombre={c.icono} /><div><h3>{c.titulo[idioma]}</h3><p>{c.texto[idioma]}</p></div></li>)}</ul>
+  </section>
+  <section class="ancho centro">
+    <h2>{t('proyectos')}</h2>
+    <ul class="proyectos">{y.map((f) => <Tarjeta ficha={f} idioma={idioma} />)}</ul>
+    <p class="mas"><a href={`/${idioma}/projects/`}>{t('verProyectos')} <Icono nombre="arrow-right" /></a></p>
+  </section>
+  <section class="ancho centro">
+    <h2>{t('logros')}</h2>
+    <ul class="logros">{l.map((f) => <Tarjeta ficha={f} idioma={idioma} />)}</ul>
+    <p class="mas"><a href={`/${idioma}/achievements/`}>{t('verLogros')} <Icono nombre="arrow-right" /></a></p>
+  </section>
+  <section class="ancho centro">
+    <h2>{t('curso')}</h2>
+    <Credenciales idioma={idioma} />
+  </section>
+  <section class="ancho centro">
+    <h2>{t('habilidades')}</h2>
+    <Herramientas lista={p.habilidades.flatMap((h) => h.lista)} />
+  </section>
+</Base>

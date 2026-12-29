@@ -1,0 +1,30 @@
+sello: "3ea74a0232f8"
+fecha: "2026-08"
+orden: 6
+estado: terminado
+titulo: { es: Datos de COVID-19 en la Ciudad de México, en: COVID-19 data in Mexico City, ja: メキシコシティのCOVID-19データ }
+resumen:
+  es: Un proceso que limpia y unifica más de 20 millones de registros públicos de salud en una sola computadora.
+  en: A pipeline that cleans and unifies more than 20 million public health records on a single computer.
+  ja: 2,000万件を超える公開保健データを、1台のコンピューターで整理・統合するパイプライン。
+papel: { es: Autor, en: Author, ja: 作者 }
+tecnologias: [Python, Polars, Parquet, MongoDB, Docker]
+cuerpo:
+  es: |
+    Los registros de 2020 a 2026 vienen en dos formatos distintos. El proceso los une en 10 etapas y deja un conjunto limpio de 7.8 millones de registros de la Ciudad de México, listo para analizar.
+
+    Lee los datos por bloques para no llenar la memoria, así que no necesita un servidor grande.
+  en: |
+    The records from 2020 to 2026 come in two different formats. The pipeline merges them in 10 stages and produces a clean set of 7.8 million Mexico City records, ready for analysis.
+
+    It reads the data in chunks to keep memory use low, so it does not need a large server.
+  ja: |
+    2020年から2026年までの記録は、2種類の異なる形式で公開されています。10段階の処理で統合し、メキシコシティ分780万件の整ったデータセットを作成しました。
+
+    データを分割して読み込みメモリの使用量を抑えるため、大きなサーバーは必要ありません。
+foto:
+  archivo: ../../medios/covid-kdd/proceso.webp
+  alt: { es: "Esquema del proceso: descarga, limpieza, unión y datos listos", en: "Pipeline diagram: download, clean, merge and ready data", ja: ダウンロード・整理・統合・完成データの処理図 }
+enlaces:
+  - url: https://github.com/netfoor/KDD_COVID
+    texto: { es: Código en GitHub, en: Code on GitHub, ja: GitHubのソースコード }

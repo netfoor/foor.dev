@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import type { Ficha } from '../lib/contenido.ts';
+import { fechaLarga, traductor, type Idioma } from '../lib/idiomas.ts';
+
+interface Props { ficha: Ficha; idioma: Idioma; nivel?: 'h2' | 'h3' }
+const { ficha, idioma, nivel: Titulo = 'h3' } = Astro.props;
+const { data } = ficha;
+const esLogro = ficha.collection === 'logros';
+---
+<li class="tarjeta">
+  <Image src={data.foto.archivo} alt="" width={720} height={450} fit="cover" widths={[320, 480, 720, 960]} sizes={esLogro ? '(min-width: 48rem) 15rem, 92vw' : '(min-width: 64rem) 22rem, (min-width: 42rem) 45vw, 92vw'} />
+  <div>
+    <p class="dato">{ficha.collection === 'proyectos' && <Fragment><b>{traductor(idioma)(ficha.data.estado)}</b> · </Fragment>}{fechaLarga(data.fecha, idioma)}</p>
+    <Titulo><a href={`/${idioma}/${esLogro ? 'achievements' : 'projects'}/${ficha.id}/`}>{data.titulo[idioma]}</a></Titulo>
+    <p class="tenue">{data.resumen[idioma]}</p>
+    {ficha.collection === 'proyectos' && <p class="tec">{ficha.data.tecnologias.slice(0, 4).join(' · ')}</p>}
+  </div>
+</li>

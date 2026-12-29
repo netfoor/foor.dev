@@ -1,0 +1,32 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { Ficha } from '../lib/contenido.ts';
+import { traductor, type Idioma } from '../lib/idiomas.ts';
+import fichas from '../contenido/videos.json';
+import Icono from './Icono.astro';
+
+interface Props { video: Ficha['data']['videos'][number]; idioma: Idioma }
+const { video, idioma } = Astro.props;
+const t = traductor(idioma);
+const titulo = video.titulo[idioma];
+const propio = video.tipo === 'propio' ? (fichas as Record<string, { ancho: number; alto: number }>)[video.id] : undefined;
+if (video.tipo === 'propio' && !propio) throw new Error(`El video ${video.id} no está en videos.json: prepáralo con "npm run medios -- video"`);
+const portada = propio && await getImage({ src: video.portada, width: 1280 });
+---
+<figure class="video">
+  {video.tipo === 'youtube' ? (
+    <a class="youtube" href={`https://www.youtube.com/watch?v=${video.id}`} data-youtube={video.id} data-titulo={titulo}>
+      <Image src={video.portada} alt="" width={1280} height={720} fit="cover" widths={[480, 800, 1280]} sizes="(min-width: 48rem) 44rem, 92vw" />
+      <span class="boton"><Icono nombre="play" />{t('reproducir')}<span class="oculto">: {titulo}</span></span>
+    </a>
+  ) : (
+    <video controls preload="none" playsinline poster={portada!.src} width={propio!.ancho} height={propio!.alto} aria-label={titulo}>
+      <source src={`/videos/${video.id}.mp4`} type="video/mp4" />
+    </video>
+  )}
+  <figcaption>
+    {titulo}
+    {video.tipo === 'youtube' && <span class="tenue">{t('avisoYoutube')}</span>}
+    {video.tipo === 'propio' && video.creditos && <span class="tenue">{t('creditos')}: {video.creditos}</span>}
+  </figcaption>
+</figure>

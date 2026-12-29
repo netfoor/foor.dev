@@ -1,0 +1,37 @@
+sello: "f5a1bd071511"
+fecha: "2026-08-12"
+destacado: true
+orden: 1
+titulo: { es: Premio Estatal de la Juventud "Vicente Suárez" 2026, en: 'State Youth Award "Vicente Suárez" 2026', ja: 2026年プエブラ州青年賞「ビセンテ・スアレス」 }
+otorga: { es: Gobierno del Estado de Puebla, en: Government of the State of Puebla, ja: プエブラ州政府 }
+resumen:
+  es: Ganador en Innovación Tecnológica, entre 343 postulantes de 78 municipios.
+  en: Winner in Technological Innovation, among 343 applicants from 78 municipalities.
+  ja: 78の自治体から343名が応募した中で、技術革新部門を受賞しました。
+cuerpo:
+  es: |
+    Recibí el premio en la categoría de Innovación Tecnológica por mi trabajo en predicción de inundaciones: un prototipo con sensores, nube e inteligencia artificial que empecé en Osaka en 2024.
+
+    Con ese impulso trabajo ahora en Aguaviso, que rehíce desde cero para la Sierra Norte de Puebla.
+  en: |
+    I received the award in the Technological Innovation category for my work on flood prediction: a prototype with sensors, cloud services and artificial intelligence that I started in Osaka in 2024.
+
+    With that support I now work on Aguaviso, which I rebuilt from scratch for the Sierra Norte of Puebla.
+  ja: |
+    洪水予測の取り組みが評価され、技術革新部門で受賞しました。2024年に大阪で始めた、センサー・クラウド・人工知能を組み合わせたプロトタイプです。
+
+    この受賞を後押しに、現在はプエブラ州北部山地に向けてゼロからつくり直した「Aguaviso」に取り組んでいます。
+foto:
+  archivo: ../../medios/premio-estatal-2026/con-reconocimiento.webp
+  alt: { es: Fortino en el escenario con el cheque simbólico del premio, en: Fortino on stage holding the symbolic award check, ja: 壇上で賞の目録パネルを持つフォルティーノ }
+galeria:
+  - archivo: ../../medios/premio-estatal-2026/ganadores.webp
+    alt: { es: Cinco personas premiadas con sus reconocimientos en el escenario, en: Five award recipients on stage with their certificates, ja: 壇上で賞状を持つ5名の受賞者 }
+videos:
+  - tipo: propio
+    id: premio-estatal-entrega
+    titulo: { es: Entrega del premio, en: Award ceremony, ja: 授賞式 }
+    portada: ../../medios/premio-estatal-2026/entrega.webp
+enlaces:
+  - url: https://aguaviso.foor.dev
+    texto: { es: Página de Aguaviso, en: Aguaviso website (in Spanish), ja: Aguavisoのサイト（スペイン語） }

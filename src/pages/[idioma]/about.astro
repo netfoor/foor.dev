@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../plantillas/Base.astro';
+import Credenciales from '../../componentes/Credenciales.astro';
+import Herramientas from '../../componentes/Herramientas.astro';
+import Icono from '../../componentes/Icono.astro';
+import { parrafos, perfil, trayectoria } from '../../lib/contenido.ts';
+import { periodo, rutasPorIdioma, traductor, type Idioma } from '../../lib/idiomas.ts';
+
+export const getStaticPaths = rutasPorIdioma;
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = traductor(idioma);
+const p = await perfil();
+const entradas = await trayectoria();
+const grupos = [['experiencia', 'briefcase', 'code'], ['formacion', 'graduation-cap', 'graduation-cap'], ['comunidad', 'users', 'users']] as const;
+---
+<Base idioma={idioma} ruta="about/" titulo={t('sobreMi')}>
+  <section class="ancho sobre">
+    <div class="presenta">
+      <h1>{t('sobreMi')}</h1>
+      <div class="texto">{parrafos(p.biografia[idioma]).map((x) => <p>{x}</p>)}</div>
+      <Image src={p.foto} alt={p.nombre[idioma]} width={560} height={700} fit="cover" position="top" widths={[280, 400, 560, 800]} sizes="(min-width: 48rem) 18rem, 60vw" loading="eager" />
+    </div>
+    {grupos.map(([tipo, icono, suplente]) => (
+      <section id={tipo} class="bloque">
+        <h2><Icono nombre={icono} />{t(tipo)}</h2>
+        <ul class="linea entradas">
+          {entradas.filter((e) => e.tipo === tipo).map((e) => (
+            <li>
+              <span class="escudo">{e.escudo ? <Image src={e.escudo} alt="" width={120} height={120} /> : <Icono nombre={suplente} />}</span>
+              <p class="dato">{periodo(e.inicio, e.fin, idioma)}</p>
+              <div>
+                <h3>{e.url ? <a href={e.url}>{e.titulo[idioma]}<Icono nombre="arrow-up-right" /></a> : e.titulo[idioma]}</h3>
+                <p class="tenue">{e.lugar[idioma]}</p>
+                {e.detalle && <p>{e.detalle[idioma]}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <section id="curso" class="bloque">
+      <h2><Icono nombre="award" />{t('curso')}</h2>
+      <Credenciales idioma={idioma} />
+    </section>
+    <section id="habilidades" class="bloque">
+      <h2><Icono nombre="cpu" />{t('habilidades')}</h2>
+      <ul class="linea">{p.habilidades.map((h) => <li><h3>{h.grupo[idioma]}</h3><Herramientas lista={h.lista} /></li>)}</ul>
+    </section>
+    <section id="idiomas" class="bloque">
+      <h2><Icono nombre="languages" />{t('idiomas')}</h2>
+      <dl class="datos">{p.idiomas.map((i) => <div><dt>{i.idioma[idioma]}</dt><dd>{i.nivel[idioma]}</dd></div>)}</dl>
+    </section>
+  </section>
+</Base>

@@ -1,0 +1,36 @@
+sello: "7913c7144224"
+fecha: "2024-12"
+destacado: true
+orden: 3
+estado: prototipo
+titulo: { es: Predicción de inundaciones, en: Flood prediction prototype, ja: 洪水予測プロトタイプ }
+resumen:
+  es: El prototipo con sensores y nube que hice en Osaka y que dio origen a mi trabajo en alerta temprana.
+  en: The prototype with sensors and cloud services I built in Osaka, where my early warning work began.
+  ja: 大阪で製作した、センサーとクラウドを使うプロトタイプ。早期警戒の取り組みの出発点です。
+papel: { es: Proyecto individual, en: Individual project, ja: 個人プロジェクト }
+tecnologias: [AWS IoT Core, Terraform, Raspberry Pi, Grafana, Python]
+cuerpo:
+  es: |
+    Un dispositivo impreso en 3D mide y envía datos por radio a un equipo central, que los manda a la nube. Ahí se combinan con información del clima y se muestran en un tablero.
+
+    Lo diseñé para inundaciones lentas como las de Tabasco. Aguaviso atiende otro problema, las crecidas rápidas de montaña, y por eso lo rehíce desde cero.
+  en: |
+    A 3D-printed device takes measurements and sends data by radio to a central unit, which forwards it to the cloud. There it is combined with weather information and shown on a dashboard.
+
+    I designed it for slow floods like those in Tabasco, Mexico. Aguaviso addresses a different problem, fast mountain floods, so I rebuilt it from scratch.
+  ja: |
+    3Dプリンターで製作した装置が計測を行い、無線で中央の機器にデータを送ります。データはクラウドに転送され、気象情報と組み合わせてダッシュボードに表示されます。
+
+    メキシコ・タバスコ州のような、ゆっくり進む洪水を想定して設計しました。Aguavisoが対象とするのは山地の急な増水という別の課題のため、ゼロからつくり直しました。
+foto:
+  archivo: ../../medios/mirai-2024/dispositivo.webp
+  alt: { es: Equipo central blanco con antena y bocina, en: White central unit with an antenna and a speaker, ja: アンテナとスピーカーを備えた白い中央装置 }
+galeria:
+  - archivo: ../../medios/mirai-2024/tablero.webp
+    alt: { es: Tablero de Grafana con las mediciones del sistema, en: Grafana dashboard with the system measurements, ja: システムの計測値を表示するGrafanaのダッシュボード }
+videos:
+  - tipo: youtube
+    id: dzTadELsnzQ
+    titulo: { es: Demostración del sistema, en: System demo, ja: システムのデモ }
+    portada: ../../medios/mirai-2024/demo.webp
