@@ -1,4 +1,4 @@
-sello: "c671d1c053b9"
+sello: "7473fa589333"
 entradas:
   - tipo: experiencia
     inicio: "2025-08"
@@ -32,7 +32,7 @@ entradas:
     fin: null
     titulo: { es: Ingeniería en Desarrollo y Gestión de Software, en: Engineering degree in Software Development and Management, ja: ソフトウェア開発・管理工学（工学課程） }
     lugar: { es: Universidad Tecnológica de Puebla, en: Universidad Tecnológica de Puebla, ja: プエブラ工科大学 }
-    detalle: { es: Promedio de 10 sobre 10., en: GPA of 10 out of 10., ja: 成績平均は10点満点中10点。 }
+    detalle: { es: Promedio de 10 sobre 10. Solo falta la estadía profesional., en: GPA of 10 out of 10. Only the final internship remains., ja: 成績平均は10点満点中10点。残るは修了要件の企業実習のみです。 }
   - tipo: formacion
     inicio: "2023"
     fin: "2025"

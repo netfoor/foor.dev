@@ -13,7 +13,7 @@ cuerpo:
   en: |
     I led the team that built the platform with AWS Amplify and Amazon SNS to record incidents and send alerts right away.
   ja: |
-    チームをまとめ、AWS AmplifyとAmazon SNSを使って、インシデントを記録しすぐに通知するプラットフォームを構築しました。
+    チームのリーダーを務め、AWS AmplifyとAmazon SNSを使って、インシデントを記録しすぐに通知するプラットフォームを構築しました。
 foto:
   archivo: ../../medios/hackathones/lobohackathon.webp
   alt: { es: El equipo ganador del segundo lugar en la categoría Converge, en: The team that won second place in the Converge category, ja: Converge部門で第2位を獲得したチーム }

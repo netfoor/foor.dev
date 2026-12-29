@@ -14,6 +14,22 @@
 
 El español es el original. `sello` guarda una huella del texto en español que ya se tradujo. Si el español cambia, `npm test` falla hasta actualizar inglés y japonés y volver a sellar. `npm run sellar` sin argumentos muestra qué falta.
 
+### Japonés
+
+1. Traducir desde el español con estas reglas: estilo です・ます, frases cortas, sin 私は cuando se entiende, nombres propios en su forma oficial y cifras iguales al original.
+2. Regresarlo al español con otro motor: `AWS_PROFILE=… node scripts/revisar-ja.ts <ficha> > /tmp/revision.md`. Usa Amazon Translate y se paga por carácter. Sirve para encontrar cambios de sentido, no para juzgar si suena natural.
+3. Corregir lo que cambió de sentido y sellar.
+4. Antes de usar el sitio en una postulación, pedir una revisión a una persona nativa.
+
+| Español | Japonés |
+| --- | --- |
+| Alerta temprana | 早期警戒 |
+| Universidad Tecnológica de Puebla | プエブラ工科大学 |
+| Técnico Superior Universitario | 高等技術課程 |
+| Estadía profesional | 企業実習 |
+| Sierra Norte de Puebla | プエブラ州北部山地 |
+| Premio Estatal de la Juventud | プエブラ州青年賞 |
+
 ## Videos
 
 - YouTube: `tipo: youtube` con el id. El reproductor se carga hasta que alguien lo pide.
