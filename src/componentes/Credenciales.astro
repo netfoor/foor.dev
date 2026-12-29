@@ -1,0 +1,22 @@
+---
+// Insignias de los cursos. Cada una abre su comprobante público en Credly.
+import { Image } from 'astro:assets';
+import { trayectoria } from '../lib/contenido.ts';
+import { fechaLarga, traductor, type Idioma } from '../lib/idiomas.ts';
+import Icono from './Icono.astro';
+
+interface Props { idioma: Idioma }
+const { idioma } = Astro.props;
+const t = traductor(idioma);
+const cursos = (await trayectoria()).filter((e) => e.tipo === 'curso');
+---
+<ul class="credenciales">
+  {cursos.map((c) => (
+    <li>
+      {c.escudo && <Image src={c.escudo} alt="" width={240} height={240} />}
+      <h3>{c.url ? <a href={c.url}>{c.titulo[idioma]}</a> : c.titulo[idioma]}</h3>
+      <p class="dato">{c.lugar[idioma]}<br />{fechaLarga(c.inicio, idioma)}</p>
+      {c.url && <p class="comprobar"><Icono nombre="badge-check" />{t('comprobar')}</p>}
+    </li>
+  ))}
+</ul>

@@ -35,6 +35,10 @@ El español es el original. `sello` guarda una huella del texto en español que 
 - YouTube: `tipo: youtube` con el id. El reproductor se carga hasta que alguien lo pide.
 - Propios: `npm run medios -- video <origen> <id> [--desde s] [--hasta s]`. El archivo queda en `public/videos/`, fuera de git, y su ficha en `src/contenido/videos.json`. Se sube a S3 con `WEB_BUCKET=… npm run medios -- subir --si`; sin `--si` solo muestra qué haría.
 
+## Escudos y credenciales
+
+En `src/contenido/trayectoria.yaml`, `escudo` lleva el logo de la institución o la insignia del curso; sin él sale un ícono. Las entradas `tipo: curso` forman las credenciales de la portada y de Sobre mí, y `url` apunta a su comprobante público en Credly. Los logos y las insignias son de sus titulares y solo identifican a la institución o al curso.
+
 ## Reglas
 
 - Las herramientas y los datos destacados de la portada están en `src/contenido/perfil.yaml` (`habilidades` y `claves`). Una herramienta nueva muestra su logo si está en la lista de `src/componentes/Logo.astro`; si no, solo su nombre.

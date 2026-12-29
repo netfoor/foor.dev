@@ -49,7 +49,7 @@ const proyectos = defineCollection({
 
 const trayectoria = defineCollection({
   loader: glob({ pattern: 'trayectoria.yaml', base: './src/contenido' }),
-  schema: z.strictObject({
+  schema: ({ image }) => z.strictObject({
     sello: z.string(),
     entradas: z.array(z.strictObject({
       tipo: z.enum(['experiencia', 'formacion', 'comunidad', 'curso']),
@@ -59,6 +59,9 @@ const trayectoria = defineCollection({
       titulo: texto,
       lugar: texto,
       detalle: texto.optional(),
+      /** Escudo de la institución o insignia del curso. Sin él sale un ícono. */
+      escudo: image().optional(),
+      /** Comprobante público, por ejemplo Credly. */
       url: z.url().optional(),
     })),
   }),

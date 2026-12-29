@@ -18,6 +18,7 @@ entradas:
       es: Aplicación web en producción para un cliente de Estados Unidos, distribuida con Amazon S3 y CloudFront, con inicio de sesión de Google.
       en: Production web application for a client in the United States, served through Amazon S3 and CloudFront, with Google sign-in.
       ja: 米国の顧客向けに本番のWebアプリケーションを納品。Amazon S3とCloudFrontで配信し、Googleログインを組み込みました。
+    escudo: ../medios/escudos/cadenas.webp
   - tipo: experiencia
     inicio: "2024-09"
     fin: "2024-12"
@@ -27,18 +28,21 @@ entradas:
       es: Proyecto individual de predicción de inundaciones con sensores, AWS IoT Core, Terraform y Grafana, presentado ante evaluadores internacionales.
       en: Individual flood prediction project with sensors, AWS IoT Core, Terraform and Grafana, presented to international evaluators.
       ja: センサー、AWS IoT Core、Terraform、Grafanaを用いた洪水予測の個人プロジェクトを行い、国際的な審査員の前で発表しました。
+    escudo: ../medios/escudos/mirai.webp
   - tipo: formacion
     inicio: "2025"
     fin: null
     titulo: { es: Ingeniería en Desarrollo y Gestión de Software, en: Engineering degree in Software Development and Management, ja: ソフトウェア開発・管理工学（工学課程） }
     lugar: { es: Universidad Tecnológica de Puebla, en: Universidad Tecnológica de Puebla, ja: プエブラ工科大学 }
     detalle: { es: Promedio de 10 sobre 10. Solo falta la estadía profesional., en: GPA of 10 out of 10. Only the final internship remains., ja: 成績平均は10点満点中10点。残るは修了要件の企業実習のみです。 }
+    escudo: ../medios/escudos/utp.webp
   - tipo: formacion
     inicio: "2023"
     fin: "2025"
     titulo: { es: "Técnico Superior Universitario en Tecnologías de la Información, área Desarrollo de Software", en: "Higher technical degree in Information Technologies, Software Development", ja: 情報技術 高等技術課程（ソフトウェア開発専攻） }
     lugar: { es: Universidad Tecnológica de Puebla, en: Universidad Tecnológica de Puebla, ja: プエブラ工科大学 }
     detalle: { es: Mejor promedio de la generación., en: Highest GPA of the graduating class., ja: 卒業生の中で最も高い成績を収めました。 }
+    escudo: ../medios/escudos/utp.webp
   - tipo: comunidad
     inicio: "2024"
     titulo: { es: Cofundador del AWS User Group Puebla, en: Co-founder of AWS User Group Puebla, ja: AWS User Group Puebla 共同創設者 }
@@ -55,26 +59,34 @@ entradas:
       es: Compartí mi experiencia en tecnología con estudiantes de la universidad.
       en: I shared my experience in technology with students of the university.
       ja: 技術分野での経験を在学生に向けて話しました。
+    escudo: ../medios/escudos/utp.webp
   - tipo: curso
     inicio: "2026-08"
     titulo: { es: Kubernetes Fundamentals (LFS258), en: Kubernetes Fundamentals (LFS258), ja: Kubernetes Fundamentals（LFS258） }
     lugar: { es: The Linux Foundation, en: The Linux Foundation, ja: The Linux Foundation }
+    escudo: ../medios/insignias/lfs258.webp
+    url: https://www.credly.com/badges/5ef8345f-ce4c-4192-b2b3-ddb44181fd7a/public_url
   - tipo: curso
-    inicio: "2026"
+    inicio: "2026-03"
     titulo: { es: Developing Secure Software (LFD121), en: Developing Secure Software (LFD121), ja: Developing Secure Software（LFD121） }
     lugar: { es: The Linux Foundation, en: The Linux Foundation, ja: The Linux Foundation }
+    escudo: ../medios/insignias/lfd121.webp
+    url: https://www.credly.com/badges/f9934eb7-dbd2-4372-9f39-2d5039c6c221/public_url
   - tipo: curso
     inicio: "2025-05"
     titulo: { es: Introduction to Kubernetes (LFS158), en: Introduction to Kubernetes (LFS158), ja: Introduction to Kubernetes（LFS158） }
     lugar: { es: The Linux Foundation, en: The Linux Foundation, ja: The Linux Foundation }
     url: https://www.credly.com/badges/425e7e78-6530-4787-84a3-236f72ad8b40/public_url
+    escudo: ../medios/insignias/lfs158.webp
   - tipo: curso
     inicio: "2024-05"
     titulo: { es: "CCNA: Introduction to Networks", en: "CCNA: Introduction to Networks", ja: "CCNA: Introduction to Networks" }
     lugar: { es: Cisco Networking Academy, en: Cisco Networking Academy, ja: Cisco Networking Academy }
     url: https://www.credly.com/badges/958c8db7-d765-4127-8d2f-11ca919d3814/public_url
+    escudo: ../medios/insignias/ccna.webp
   - tipo: curso
     inicio: "2023-11"
     titulo: { es: Google IT Support Professional Certificate, en: Google IT Support Professional Certificate, ja: Google IT Support Professional Certificate }
     lugar: { es: Google y Coursera, en: Google and Coursera, ja: Google・Coursera }
     url: https://www.credly.com/badges/af9f7c6a-2c6d-49da-a299-cf61b93b5ed4/public_url
+    escudo: ../medios/insignias/google-ti.webp

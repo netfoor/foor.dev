@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../plantillas/Base.astro';
+import Credenciales from '../../componentes/Credenciales.astro';
 import Escena from '../../componentes/Escena.astro';
 import Herramientas from '../../componentes/Herramientas.astro';
 import Icono from '../../componentes/Icono.astro';
@@ -41,6 +42,10 @@ const y = (await proyectos()).filter((x) => x.data.destacado);
     <h2>{t('logros')}</h2>
     <ul class="logros">{l.map((f) => <Tarjeta ficha={f} idioma={idioma} />)}</ul>
     <p class="mas"><a href={`/${idioma}/achievements/`}>{t('verLogros')} <Icono nombre="arrow-right" /></a></p>
+  </section>
+  <section class="ancho centro">
+    <h2>{t('curso')}</h2>
+    <Credenciales idioma={idioma} />
   </section>
   <section class="ancho centro">
     <h2>{t('habilidades')}</h2>
