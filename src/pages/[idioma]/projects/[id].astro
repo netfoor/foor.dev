@@ -1,0 +1,7 @@
+---
+import Ficha from '../../../plantillas/Ficha.astro';
+import { proyectos, rutasDeFichas } from '../../../lib/contenido.ts';
+
+export const getStaticPaths = async () => rutasDeFichas(await proyectos());
+---
+<Ficha {...Astro.props} />

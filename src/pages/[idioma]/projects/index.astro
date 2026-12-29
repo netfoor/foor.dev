@@ -1,0 +1,15 @@
+---
+import Base from '../../../plantillas/Base.astro';
+import Tarjeta from '../../../componentes/Tarjeta.astro';
+import { proyectos } from '../../../lib/contenido.ts';
+import { rutasPorIdioma, traductor, type Idioma } from '../../../lib/idiomas.ts';
+
+export const getStaticPaths = rutasPorIdioma;
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = traductor(idioma);
+const fichas = await proyectos();
+---
+<Base idioma={idioma} ruta="projects/" titulo={t('proyectos')}>
+  <h1>{t('proyectos')}</h1>
+  <div class="rejilla">{fichas.map((f) => <Tarjeta ficha={f} idioma={idioma} nivel="h2" />)}</div>
+</Base>

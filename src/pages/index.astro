@@ -1,0 +1,16 @@
+---
+// CloudFront manda "/" al idioma del navegador (infra/funcion.js). Esta página es el respaldo.
+import '../estilos/base.css';
+import { IDIOMAS, NOMBRE_IDIOMA } from '../lib/idiomas.ts';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>foor.dev</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body><main class="ancho"><h1>foor.dev</h1><ul class="enlaces">{IDIOMAS.map((i) => <li><a href={`/${i}/`} lang={i}>{NOMBRE_IDIOMA[i]}</a></li>)}</ul></main></body>
+</html>

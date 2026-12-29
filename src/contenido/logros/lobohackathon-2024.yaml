@@ -1,0 +1,19 @@
+sello: "c59de9e12df3"
+fecha: "2024-04"
+orden: 10
+titulo: { es: Segundo lugar en LoboHackathon 2024, en: Second place at LoboHackathon 2024, ja: LoboHackathon 2024 第2位 }
+otorga: { es: "LoboHackathon, categoría Converge", en: "LoboHackathon, Converge category", ja: LoboHackathon（Converge部門） }
+resumen:
+  es: Mi primer hackathon, con un sistema de avisos en tiempo real para incidentes de ciberseguridad.
+  en: My first hackathon, with a real-time alert system for cybersecurity incidents.
+  ja: 初めて参加したハッカソンで、サイバーセキュリティのインシデントをリアルタイムに通知するシステムを製作しました。
+cuerpo:
+  es: |
+    Coordiné al equipo que construyó la plataforma con AWS Amplify y Amazon SNS para registrar incidentes y avisar en el momento.
+  en: |
+    I led the team that built the platform with AWS Amplify and Amazon SNS to record incidents and send alerts right away.
+  ja: |
+    チームをまとめ、AWS AmplifyとAmazon SNSを使って、インシデントを記録しすぐに通知するプラットフォームを構築しました。
+foto:
+  archivo: ../../medios/hackathones/lobohackathon.webp
+  alt: { es: El equipo ganador del segundo lugar en la categoría Converge, en: The team that won second place in the Converge category, ja: Converge部門で第2位を獲得したチーム }

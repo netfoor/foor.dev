@@ -1,31 +1,34 @@
-variable "layer_name" {
-  description = "The layer name of the application"
+variable "perfil" {
+  description = "Perfil de AWS CLI. null usa las credenciales del entorno (AWS_PROFILE)."
   type        = string
-  default = "netfoor-layer-website"
+  default     = null
 }
 
-variable "compatible_runtime" {
-  description = "values: nodejs18.x, nodejs20.x, nodejs22.x" 
+variable "nombre" {
+  description = "Prefijo de los recursos."
   type        = string
-  default     = "nodejs18.x"
+  default     = "foor-dev-web"
 }
 
-variable "filename" {
-  description = "The name of the file to be used in the S3 bucket"
+variable "dominio" {
+  description = "Dominio publico del sitio (tambien responde en www). null publica solo con el dominio de CloudFront, sin certificado propio."
   type        = string
-  default     = "sharp-layer.zip"
+  default     = "foor.dev"
 }
 
-variable "tags" {
-  description = "A map of tags to assign to the resources"
-  type        = map(string)
-  default     = {
-    Name        = "netdoor-layer-website"
-    Environment = "prod"
-    Owner       = "fortino.rom@gmail.com"
-    Team        = "DevOps"
-    Project     = "Website Layer"
-  ManagedBy   = "terraform"
-  CreatedAt   = "8/5/2025"
+variable "repositorio_oidc" {
+  description = "Repositorio como lo escribe GitHub en el campo sub del token OIDC. dueno/repo, sin comodines."
+  type        = string
+  default     = "netfoor/foor.dev"
+
+  validation {
+    condition     = can(regex("^[^*?/:]+/[^*?/:]+$", var.repositorio_oidc))
+    error_message = "repositorio_oidc va como dueno/repo o dueno@id/repo@id, sin comodines."
+  }
 }
+
+variable "crear_proveedor_oidc" {
+  description = "true crea el proveedor OIDC de GitHub en la cuenta. Solo puede haber uno por cuenta: si ya existe, va en false."
+  type        = bool
+  default     = false
 }

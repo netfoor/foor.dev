@@ -1,0 +1,16 @@
+{
+  "aguaviso-presentacion": {
+    "sha256": "62da5f49c08f894ae3378107f91417a36e8a09e9e95f1a91f2b356405da8be8e",
+    "bytes": 15709414,
+    "segundos": 96,
+    "ancho": 1280,
+    "alto": 720
+  },
+  "premio-estatal-entrega": {
+    "sha256": "90d6d2505b658e27b6ccbb878e243dbd577be96fd12b5a3dd71e71d4df17bb26",
+    "bytes": 16916368,
+    "segundos": 70,
+    "ancho": 1280,
+    "alto": 720
+  }
+}

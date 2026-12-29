@@ -1,0 +1,53 @@
+sello: "51956485d3db"
+nombre: { es: Fortino Romero Mantilla, en: Fortino Romero Mantilla, ja: フォルティーノ・ロメロ・マンティーヤ }
+papel:
+  es: Estudiante de ingeniería de software en Puebla, México
+  en: Software engineering student in Puebla, Mexico
+  ja: ソフトウェア工学を学ぶ学生（メキシコ・プエブラ）
+frase:
+  es: Construyo sistemas de alerta temprana, datos y nube para problemas que conozco de cerca.
+  en: I build early warning, data and cloud systems for problems I know up close.
+  ja: 身近な課題に向き合い、早期警戒・データ・クラウドのシステムをつくっています。
+descripcion:
+  es: Sitio personal de Fortino Romero Mantilla, estudiante de ingeniería de software. Premio Estatal de la Juventud 2026 de Puebla, formación en Osaka y proyectos de alerta temprana, datos y nube.
+  en: Personal site of Fortino Romero Mantilla, software engineering student. Puebla State Youth Award 2026, training in Osaka, and early warning, data and cloud projects.
+  ja: ソフトウェア工学を学ぶフォルティーノ・ロメロ・マンティーヤの個人サイト。2026年プエブラ州青年賞、大阪での研修、早期警戒・データ・クラウドのプロジェクトを紹介します。
+biografia:
+  es: |
+    Soy de Puebla y estudio Ingeniería en Desarrollo y Gestión de Software en la Universidad Tecnológica de Puebla, con promedio de 10.
+
+    En 2024 gané el reto nacional ANUIES4MX y me formé casi tres meses en tecnologías emergentes en Osaka, Japón. Allá hice mi primer prototipo de predicción de inundaciones. En 2026 recibí el Premio Estatal de la Juventud "Vicente Suárez" en Innovación Tecnológica.
+
+    Hoy trabajo en Aguaviso, un sistema de alerta temprana por lluvia para la Sierra Norte de Puebla.
+  en: |
+    I am from Puebla, Mexico, and I study Software Development and Management Engineering at Universidad Tecnológica de Puebla, with a GPA of 10 out of 10.
+
+    In 2024 I won the national ANUIES4MX challenge and trained in emerging technologies for almost three months in Osaka, Japan, where I built my first flood prediction prototype. In 2026 I received the "Vicente Suárez" State Youth Award for Technological Innovation.
+
+    I now work on Aguaviso, an early warning system for heavy rainfall in the Sierra Norte of Puebla.
+  ja: |
+    メキシコ・プエブラ州出身です。プエブラ工科大学（Universidad Tecnológica de Puebla）でソフトウェア開発・管理工学を学んでおり、成績平均は10点満点中10点です。
+
+    2024年に全国大会ANUIES4MXで受賞し、大阪で約3か月間、先端技術の研修を受けました。そこで最初の洪水予測プロトタイプを製作しました。2026年にはプエブラ州青年賞「ビセンテ・スアレス」を技術革新部門で受賞しました。
+
+    現在は、プエブラ州北部山地（シエラ・ノルテ）に向けた大雨の早期警戒システム「Aguaviso」に取り組んでいます。
+foto: ../medios/perfil/retrato.webp
+correo: fortino.romero.man@gmail.com
+redes:
+  - { nombre: LinkedIn, url: "https://linkedin.com/in/fortino-romero-mantilla" }
+  - { nombre: GitHub, url: "https://github.com/netfoor" }
+  - { nombre: Instagram, url: "https://instagram.com/foor.rm" }
+habilidades:
+  - grupo: { es: Nube e infraestructura, en: Cloud and infrastructure, ja: クラウドとインフラ }
+    lista: [AWS, Terraform, AWS CDK, Docker, GitHub Actions, Linux]
+  - grupo: { es: Programación y datos, en: Programming and data, ja: プログラミングとデータ }
+    lista: [Python, TypeScript, Bash, Polars, MongoDB]
+  - grupo: { es: Dispositivos, en: Devices, ja: デバイス }
+    lista: [Raspberry Pi, ESP32]
+idiomas:
+  - idioma: { es: Español, en: Spanish, ja: スペイン語 }
+    nivel: { es: nativo, en: native, ja: 母語 }
+  - idioma: { es: Inglés, en: English, ja: 英語 }
+    nivel: { es: intermedio alto, en: upper intermediate, ja: 中上級 }
+  - idioma: { es: Japonés, en: Japanese, ja: 日本語 }
+    nivel: { es: principiante, en: beginner, ja: 初級 }

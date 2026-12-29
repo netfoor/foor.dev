@@ -1,0 +1,42 @@
+---
+import Base from '../../plantillas/Base.astro';
+import Icono from '../../componentes/Icono.astro';
+import { parrafos, perfil, trayectoria } from '../../lib/contenido.ts';
+import { periodo, rutasPorIdioma, traductor, type Idioma } from '../../lib/idiomas.ts';
+
+export const getStaticPaths = rutasPorIdioma;
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = traductor(idioma);
+const p = await perfil();
+const entradas = await trayectoria();
+const grupos = [['experiencia', 'briefcase'], ['formacion', 'graduation-cap'], ['comunidad', 'users'], ['curso', 'book-open']] as const;
+---
+<Base idioma={idioma} ruta="about/" titulo={t('sobreMi')}>
+  <h1>{t('sobreMi')}</h1>
+  <div class="texto">{parrafos(p.biografia[idioma]).map((x) => <p>{x}</p>)}</div>
+  {grupos.map(([tipo, icono]) => (
+    <section id={tipo}>
+      <h2><Icono nombre={icono} />{t(tipo)}</h2>
+      <ul class="linea">
+        {entradas.filter((e) => e.tipo === tipo).map((e) => (
+          <li>
+            <p class="tenue">{periodo(e.inicio, e.fin, idioma)}</p>
+            <div>
+              <h3>{e.url ? <a href={e.url}>{e.titulo[idioma]}</a> : e.titulo[idioma]}</h3>
+              <p class="tenue">{e.lugar[idioma]}</p>
+              {e.detalle && <p>{e.detalle[idioma]}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <section id="habilidades">
+    <h2><Icono nombre="cpu" />{t('habilidades')}</h2>
+    {p.habilidades.map((h) => <Fragment><h3>{h.grupo[idioma]}</h3><ul class="fichas">{h.lista.map((x) => <li>{x}</li>)}</ul></Fragment>)}
+  </section>
+  <section id="idiomas">
+    <h2><Icono nombre="languages" />{t('idiomas')}</h2>
+    <dl class="datos">{p.idiomas.map((i) => <div><dt>{i.idioma[idioma]}</dt><dd>{i.nivel[idioma]}</dd></div>)}</dl>
+  </section>
+</Base>

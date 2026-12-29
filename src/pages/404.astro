@@ -1,0 +1,17 @@
+---
+import '../estilos/base.css';
+import type { Texto } from '../lib/idiomas.ts';
+import { IDIOMAS } from '../lib/idiomas.ts';
+const aviso: Texto = { es: 'Esta página no existe. Ir al inicio', en: 'This page does not exist. Go to the home page', ja: 'ページが見つかりません。ホームへ' };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>404 | foor.dev</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body><main class="ancho"><h1>404</h1><ul class="enlaces">{IDIOMAS.map((i) => <li><a href={`/${i}/`} lang={i}>{aviso[i]}</a></li>)}</ul></main></body>
+</html>

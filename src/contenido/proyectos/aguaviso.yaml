@@ -1,0 +1,43 @@
+sello: "21008427e247"
+fecha: "2026"
+destacado: true
+orden: 1
+estado: en-desarrollo
+titulo: { es: Aguaviso, en: Aguaviso, ja: Aguaviso }
+resumen:
+  es: Alerta temprana por lluvia extrema para la Sierra Norte de Puebla.
+  en: Early warning for extreme rainfall in the Sierra Norte of Puebla, Mexico.
+  ja: メキシコ・プエブラ州北部山地に向けた、大雨の早期警戒システム。
+papel: { es: Autor y responsable, en: Author and lead, ja: 発案・開発責任者 }
+tecnologias: [Python, Raspberry Pi, ESP32, LoRaWAN, AWS, Terraform]
+cuerpo:
+  es: |
+    En octubre de 2025, las lluvias causaron crecidas y deslizamientos en la Sierra Norte. Aguaviso, antes FloodAlert Puebla, busca medir la lluvia donde cae y avisar a tiempo. Una computadora decide en el sitio, sin depender de internet.
+
+    Está en desarrollo y todavía no hay equipos instalados en campo. Ya funcionan el programa que decide la alerta, probado en mesa con datos simulados, y un monitor en la nube que guarda pronósticos públicos cada hora.
+
+    Si un equipo deja de mandar datos, el sistema no se queda callado: dice que no sabe.
+  en: |
+    In October 2025, heavy rains caused flash floods and landslides in the Sierra Norte. Aguaviso, formerly FloodAlert Puebla, aims to measure rain where it falls and warn people in time. A computer decides on site, without depending on the internet.
+
+    It is in development and no equipment is installed in the field yet. Two parts already work: the program that decides the alert, bench-tested with simulated data, and a cloud monitor that saves public forecasts every hour.
+
+    If a device stops sending data, the system does not go silent: it says that it does not know.
+  ja: |
+    2025年10月、大雨によりプエブラ州北部山地で急な増水と土砂災害が発生しました。Aguaviso（旧称 FloodAlert Puebla）は、雨が降るその場所で雨量を測り、早めに知らせることを目指しています。インターネットに頼らず、現地のコンピューターが判断します。
+
+    現在は開発中で、現地にはまだ機器を設置していません。すでに動いているのは、模擬データを使って机上で試験した警報判断プログラムと、公開されている予報を1時間ごとに保存するクラウド上の監視システムです。
+
+    機器からデータが届かなくなった場合も沈黙せず、「判断できない」と明示します。
+foto:
+  archivo: ../../medios/aguaviso/equipo.webp
+  alt: { es: Dibujo del equipo que mide la lluvia en una ladera, en: Illustration of the device that measures rain on a hillside, ja: 斜面で雨量を測る装置のイメージ図 }
+videos:
+  - tipo: propio
+    id: aguaviso-presentacion
+    titulo: { es: Presentación de Aguaviso, en: Aguaviso introduction (in Spanish), ja: Aguavisoの紹介（スペイン語） }
+    portada: ../../medios/aguaviso/video.webp
+    creditos: "Música: \"Reawakening\", Kevin MacLeod (incompetech.com), CC BY 4.0. Mapas: © OpenStreetMap, Overture Maps (ODbL), INEGI. Contains modified Copernicus Sentinel data 2026."
+enlaces:
+  - url: https://aguaviso.foor.dev
+    texto: { es: Página de Aguaviso, en: Aguaviso website (in Spanish), ja: Aguavisoのサイト（スペイン語） }

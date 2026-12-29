@@ -1,0 +1,33 @@
+sello: "e46d14555e71"
+fecha: "2026-10"
+destacado: true
+orden: 2
+estado: terminado
+titulo: { es: AgroCebada, en: AgroCebada, ja: AgroCebada }
+resumen:
+  es: Estimación del rendimiento de cebada por parcela con satélite, lluvia y relieve, para el Reto FIRA 2026.
+  en: Barley yield estimates per plot from satellite, rainfall and terrain data, for the FIRA Challenge 2026.
+  ja: 衛星データ・降雨・地形から大麦の収量を区画ごとに推定するプロジェクト（FIRAチャレンジ2026）。
+papel: { es: Coordinación técnica y aplicación web, en: Technical coordination and web application, ja: 技術統括・Webアプリケーション }
+tecnologias: [Python, AWS Lambda, Terraform, CloudFront]
+cuerpo:
+  es: |
+    Con 138 parcelas de rendimiento conocido estimamos las otras 59. El modelo combina el verdor que ve el satélite con la lluvia y los datos de parcelas cercanas. En validación cruzada tuvo un error (RMSE) de 0.48 toneladas por hectárea.
+
+    El sitio público vuelve a ejecutar el modelo frente a quien lo consulta y explica de dónde sale cada número. Fue un proyecto en equipo con estudiantes del Tecnológico de Monterrey, campus Puebla.
+  en: |
+    From 138 plots with known yields we estimated the other 59. The model combines the greenness seen by satellite with rainfall and data from nearby plots. In cross-validation its error (RMSE) was 0.48 tonnes per hectare.
+
+    The public site runs the model again in front of the visitor and explains where each number comes from. It was a team project with students from Tecnológico de Monterrey, Puebla campus.
+  ja: |
+    収量が分かっている138区画をもとに、残りの59区画を推定しました。モデルは、衛星で観測した植生の緑の濃さに、降雨と近隣区画のデータを組み合わせています。交差検証での誤差（RMSE）は1ヘクタールあたり0.48トンでした。
+
+    公開サイトでは、閲覧者の目の前でモデルを再実行し、それぞれの数値の根拠を説明します。モンテレイ工科大学プエブラキャンパスの学生とのチームプロジェクトです。
+foto:
+  archivo: ../../medios/agrocebada/sitio.webp
+  alt: { es: Página principal de AgroCebada con las parcelas dibujadas, en: AgroCebada home page with the plots drawn, ja: 区画の形を表示したAgroCebadaのトップページ }
+enlaces:
+  - url: https://agrocebada.foor.dev
+    texto: { es: Ver la herramienta, en: See the tool (in Spanish), ja: ツールを見る（スペイン語） }
+  - url: https://github.com/netfoor/Reto-AgroCebada-FIRA-2026
+    texto: { es: Código en GitHub, en: Code on GitHub, ja: GitHubのソースコード }

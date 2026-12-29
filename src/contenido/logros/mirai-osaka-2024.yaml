@@ -1,0 +1,36 @@
+sello: "391d66fa13f0"
+fecha: "2024-12"
+destacado: true
+orden: 2
+titulo: { es: Formación en tecnologías emergentes en Osaka, en: Emerging technologies training in Osaka, ja: 大阪での先端技術研修 }
+otorga: { es: Mirai Innovation Research Institute, en: Mirai Innovation Research Institute, ja: Mirai Innovation Research Institute }
+resumen:
+  es: Beca para formarme en Japón de septiembre a diciembre de 2024, con un proyecto propio de predicción de inundaciones.
+  en: Scholarship to train in Japan from September to December 2024, with my own flood prediction project.
+  ja: 奨学生として2024年9月から12月まで日本で研修を受け、洪水予測の個人プロジェクトに取り組みました。
+cuerpo:
+  es: |
+    Fue el premio por ganar ANUIES4MX: el Emerging Future Technologies Training Program, del 18 de septiembre al 5 de diciembre de 2024. Trabajé con inteligencia artificial, robótica, internet de las cosas, realidad virtual y neurotecnología.
+
+    Mi proyecto individual fue un sistema de predicción de inundaciones en tiempo real. Diseñé el dispositivo, la recepción de datos en la nube y el tablero, y presenté la arquitectura y sus costos ante evaluadores internacionales.
+  en: |
+    It was the prize for winning ANUIES4MX: the Emerging Future Technologies Training Program, from September 18 to December 5, 2024. I worked with artificial intelligence, robotics, the internet of things, virtual reality and neurotechnology.
+
+    My individual project was a real-time flood prediction system. I designed the device, the cloud data intake and the dashboard, and presented the architecture and its costs to international evaluators.
+  ja: |
+    ANUIES4MXの受賞者として、2024年9月18日から12月5日までEmerging Future Technologies Training Programに参加しました。人工知能、ロボット工学、IoT、仮想現実、ニューロテクノロジーに取り組みました。
+
+    個人プロジェクトでは、リアルタイムの洪水予測システムを製作しました。装置、クラウドでのデータ受信、ダッシュボードを設計し、構成と費用について国際的な審査員の前で発表しました。
+foto:
+  archivo: ../../medios/mirai-2024/diploma.webp
+  alt: { es: Fortino con su diploma del programa en Mirai Innovation, en: Fortino with his program diploma at Mirai Innovation, ja: Mirai Innovationで修了証を持つフォルティーノ }
+galeria:
+  - archivo: ../../medios/mirai-2024/robot.webp
+    alt: { es: Fortino junto a un robot humanoide, en: Fortino next to a humanoid robot, ja: ヒューマノイドロボットの隣に立つフォルティーノ }
+  - archivo: ../../medios/mirai-2024/prototipando.webp
+    alt: { es: Fortino armando un dispositivo en una mesa de trabajo, en: Fortino assembling a device at a workbench, ja: 作業台で装置を組み立てるフォルティーノ }
+videos:
+  - tipo: youtube
+    id: vDaMqDtjPWE
+    titulo: { es: Presentación publicada por Mirai Innovation, en: Introduction published by Mirai Innovation, ja: Mirai Innovationが公開した紹介動画 }
+    portada: ../../medios/mirai-2024/video.webp

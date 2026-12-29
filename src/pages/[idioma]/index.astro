@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../plantillas/Base.astro';
+import Icono from '../../componentes/Icono.astro';
+import Tarjeta from '../../componentes/Tarjeta.astro';
+import { logros, perfil, proyectos } from '../../lib/contenido.ts';
+import { rutasPorIdioma, traductor, type Idioma } from '../../lib/idiomas.ts';
+
+export const getStaticPaths = rutasPorIdioma;
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = traductor(idioma);
+const p = await perfil();
+const l = (await logros()).filter((x) => x.data.destacado);
+const y = (await proyectos()).filter((x) => x.data.destacado);
+---
+<Base idioma={idioma} ruta="">
+  <section class="portada">
+    <div>
+      <h1>{p.nombre[idioma]}</h1>
+      <p class="tenue">{p.papel[idioma]}</p>
+      <p class="entrada">{p.frase[idioma]}</p>
+      <p class="acciones">
+        <a class="boton" href={`mailto:${p.correo}`}><Icono nombre="mail" />{t('escribir')}</a>
+        <a href={`/${idioma}/about/`}>{t('verMas')}<Icono nombre="arrow-right" /></a>
+      </p>
+    </div>
+    <Image src={p.foto} alt={p.nombre[idioma]} width={640} height={640} fit="cover" widths={[320, 480, 640]} sizes="(min-width: 48rem) 20rem, 60vw" loading="eager" fetchpriority="high" />
+  </section>
+  <section>
+    <h2>{t('logros')}</h2>
+    <div class="rejilla">{l.map((f) => <Tarjeta ficha={f} idioma={idioma} />)}</div>
+    <p><a href={`/${idioma}/achievements/`}>{t('verLogros')}<Icono nombre="arrow-right" /></a></p>
+  </section>
+  <section>
+    <h2>{t('proyectos')}</h2>
+    <div class="rejilla">{y.map((f) => <Tarjeta ficha={f} idioma={idioma} />)}</div>
+    <p><a href={`/${idioma}/projects/`}>{t('verProyectos')}<Icono nombre="arrow-right" /></a></p>
+  </section>
+</Base>

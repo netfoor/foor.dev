@@ -1,0 +1,25 @@
+sello: "b5041c000046"
+fecha: "2025-11"
+destacado: true
+orden: 4
+titulo: { es: Mejor promedio y palabras de despedida, en: Highest GPA and graduation speech, ja: 最優秀成績と卒業生代表のスピーチ }
+otorga: { es: Universidad Tecnológica de Puebla, en: Universidad Tecnológica de Puebla, ja: プエブラ工科大学 }
+resumen:
+  es: Mejor promedio de la generación 2023-2025 de Técnico Superior Universitario y mensaje a nombre de quienes se graduaron.
+  en: Highest GPA of the 2023-2025 higher technical degree class, and the speech on behalf of the graduates.
+  ja: 2023〜2025年度の高等技術課程で最も高い成績を収め、卒業生を代表してスピーチを行いました。
+cuerpo:
+  es: |
+    En noviembre de 2025 me gradué como Técnico Superior Universitario en Tecnologías de la Información. La universidad reconoció mi promedio y me invitó a dar las palabras de despedida de la generación.
+  en: |
+    In November 2025 I completed my higher technical degree in Information Technologies. The university recognized my GPA and invited me to give the farewell speech for the class.
+  ja: |
+    2025年11月に情報技術の高等技術課程を修了しました。成績が大学から表彰され、卒業生を代表して別れの言葉を述べました。
+foto:
+  archivo: ../../medios/graduacion-2025/discurso.webp
+  alt: { es: Fortino con toga y birrete en el atril durante su discurso, en: Fortino in cap and gown at the lectern during his speech, ja: 式服姿で演台に立ちスピーチをするフォルティーノ }
+videos:
+  - tipo: youtube
+    id: 3xjrGsMAnrY
+    titulo: { es: Reconocimiento y palabras de despedida, en: Recognition and farewell speech (in Spanish), ja: 表彰とスピーチ（スペイン語） }
+    portada: ../../medios/graduacion-2025/discurso.webp

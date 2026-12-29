@@ -1,64 +1,31 @@
 {
   "name": "foor.dev",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "AWS Cloud Engineer portfolio - Specializing in serverless architecture, DevOps automation, and cloud infrastructure solutions",
-  "keywords": [
-    "aws",
-    "cloud-engineer",
-    "serverless",
-    "devops",
-    "infrastructure-as-code",
-    "next.js",
-    "react"
-  ],
-  "author": {
-    "name": "Fortino Romero Mantilla",
-    "email": "fortino.rom@gmail.com",
-    "url": "https://foor.dev"
+  "type": "module",
+  "description": "Sitio personal de Fortino Romero Mantilla",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "seed": "tsx scripts/seed.ts"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "medios": "node scripts/medios.ts",
+    "sellar": "node scripts/sellar.ts"
   },
   "dependencies": {
-    "@aws-amplify/adapter-nextjs": "^1.2.4",
-    "@aws-amplify/ui-react": "^6.11.2",
-    "@aws-sdk/client-dynamodb": "^3.859.0",
-    "@aws-sdk/lib-dynamodb": "^3.859.0",
-    "@types/negotiator": "^0.6.4",
-    "@types/uuid": "^10.0.0",
-    "aws-amplify": "^6.15.0",
-    "js-cookie": "^3.0.5",
-    "lucide-react": "^0.514.0",
-    "negotiator": "^1.0.0",
-    "next": "15.3.2",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "uuid": "^11.1.0"
-  },
-  "engines": {
-    "node": ">=20.0.0"
+    "astro": "^7.5.4",
+    "lucide-static": "^1.96.0",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "@aws-amplify/backend": "^1.16.1",
-    "@aws-amplify/backend-cli": "^1.7.2",
-    "@eslint/eslintrc": "^3",
-    "@tailwindcss/postcss": "^4",
-    "@types/js-cookie": "^3.0.6",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "aws-cdk-lib": "^2.189.1",
-    "constructs": "^10.4.2",
-    "esbuild": "^0.25.5",
-    "eslint": "^9",
-    "eslint-config-next": "15.3.2",
-    "tailwindcss": "^4",
-    "tsx": "^4.20.3",
-    "typescript": "^5.8.3"
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
   }
 }
