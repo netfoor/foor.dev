@@ -3,8 +3,9 @@ import '../estilos/base.css';
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import Icono from '../componentes/Icono.astro';
+import Logo from '../componentes/Logo.astro';
 import { perfil } from '../lib/contenido.ts';
-import { IDIOMAS, NOMBRE_IDIOMA, traductor, type Idioma } from '../lib/idiomas.ts';
+import { CODIGO, IDIOMAS, NOMBRE_IDIOMA, traductor, type Idioma } from '../lib/idiomas.ts';
 
 interface Props {
   idioma: Idioma;
@@ -41,6 +42,7 @@ const persona = {
     {IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={abs(`/${i}/${ruta}`)} />)}
     <link rel="alternate" hreflang="x-default" href={abs(`/en/${ruta}`)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/tema.js"></script>
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="foor.dev" />
@@ -56,24 +58,29 @@ const persona = {
   </head>
   <body>
     <a class="saltar" href="#contenido">{t('saltar')}</a>
+    <canvas class="cielo" aria-hidden="true"></canvas>
     <header class="ancho">
       <a class="marca" href={`/${idioma}/`} aria-current={ruta === '' ? 'page' : undefined}>foor.dev</a>
-      <nav aria-label={t('menu')}>
-        {secciones.map(([r, palabra]) => <a href={`/${idioma}/${r}`} aria-current={ruta === r ? 'page' : undefined}>{palabra}</a>)}
+      <nav class="secciones" aria-label={t('menu')}>
+        {secciones.map(([r, palabra]) => <a href={`/${idioma}/${r}`} aria-current={ruta === r ? 'page' : ruta.startsWith(r) ? 'true' : undefined}>{palabra}</a>)}
       </nav>
-      <nav class="idiomas" aria-label={t('idioma')}>
-        <Icono nombre="languages" />
-        {IDIOMAS.map((i) => <a href={`/${i}/${ruta}`} lang={i} hreflang={i} aria-current={i === idioma ? 'true' : undefined}>{NOMBRE_IDIOMA[i]}</a>)}
-      </nav>
+      <div class="util">
+        <nav class="idiomas" aria-label={t('idioma')}>
+          {IDIOMAS.map((i) => <a href={`/${i}/${ruta}`} lang={i} hreflang={i} aria-label={NOMBRE_IDIOMA[i]} aria-current={i === idioma ? 'true' : undefined}>{CODIGO[i]}</a>)}
+        </nav>
+        <button type="button" data-boton-pausa aria-pressed="false" title={t('pausar')}><span class="oculto">{t('pausar')}</span><span class="no"><Icono nombre="pause" /></span><span class="si"><Icono nombre="play" /></span></button>
+        <button type="button" data-boton-tema aria-pressed="false" title={t('oscuro')}><span class="oculto">{t('oscuro')}</span><span class="no"><Icono nombre="moon" /></span><span class="si"><Icono nombre="sun" /></span></button>
+      </div>
     </header>
-    <main id="contenido" class="ancho"><slot /></main>
-    <footer class="ancho">
-      <p>{nombre}</p>
-      <ul>
-        <li><a href={`mailto:${p.correo}`}><Icono nombre="mail" />{p.correo}</a></li>
-        {p.redes.map((r) => <li><a href={r.url} rel="me"><Icono nombre="arrow-up-right" />{r.nombre}</a></li>)}
-        <li><a href="https://github.com/netfoor/foor.dev"><Icono nombre="code" />{t('codigo')}</a></li>
-      </ul>
+    <main id="contenido"><slot /></main>
+    <footer>
+      <canvas class="juncos" aria-hidden="true"></canvas>
+      <div class="ancho">
+        <div><p class="marca">{nombre}</p><p>{p.papel[idioma]}</p></div>
+        <nav aria-label={t('sitio')}><p>{t('sitio')}</p>{secciones.map(([r, palabra]) => <a href={`/${idioma}/${r}`}>{palabra}</a>)}<a href="https://github.com/netfoor/foor.dev">{t('codigo')}</a></nav>
+        <div><p>{t('contacto')}</p><a href={`mailto:${p.correo}`}><Icono nombre="mail" />{p.correo}</a>{p.redes.map((r) => <a href={r.url} rel="me"><Logo nombre={r.nombre} />{r.nombre}</a>)}</div>
+      </div>
     </footer>
+    <script src="../guiones/sitio.ts"></script>
   </body>
 </html>

@@ -12,7 +12,7 @@ const PLANTA: Record<Estacion, [string, string, string, string][]> = {
   invierno: [['#c3cfdd', '#d8e1eb', '#aebdcf', '#c9d5e3'], ['#263242', '#35445a', '#5f718a', '#8496ae']],
 };
 
-export function montarFondo(cielo: HTMLCanvasElement, pie: HTMLCanvasElement, heroe: HTMLElement) {
+export function montarFondo(cielo: HTMLCanvasElement, pie: HTMLCanvasElement, heroe: HTMLElement | null) {
   const html = document.documentElement, c = cielo.getContext('2d')!, p = pie.getContext('2d')!;
   let W = 0, H = 0, PW = 0, PH = 0, reloj = 0, estacion: Estacion = 'invierno', noche = false;
   let cosas: Cosa[] = [], juncos: Junco[] = [], pieVisible = false;
@@ -32,12 +32,12 @@ export function montarFondo(cielo: HTMLCanvasElement, pie: HTMLCanvasElement, he
     PW = pie.width = Math.ceil(b.width / U); PH = pie.height = Math.ceil(b.height / U);
     estacion = html.dataset.estacion as Estacion;
     noche = html.dataset.tema ? html.dataset.tema === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches;
-    const n = html.dataset.fondo === 'arriba' ? 0 : W * (estacion === 'invierno' ? 0.13 : estacion === 'verano' ? 0.035 : 0.05);
+    const n = W * (estacion === 'invierno' ? 0.13 : estacion === 'verano' ? 0.035 : 0.05);
     cosas = Array.from({ length: Math.round(n) }, () => nueva(true));
     const chico = PW < 200, ancho = chico ? PW * 0.3 : Math.min(56, Math.max(20, (PW - 280) / 2 - 16)), por = chico ? 5 : 9;
     juncos = [0, 1].flatMap((lado) => Array.from({ length: por }, (_, i) => {
       const cerca = (i + 0.4 + Math.random() * 0.4) / por;
-      return { x: lado ? PW - 2 - cerca * ancho : 2 + cerca * ancho, alto: PH * (chico ? 0.2 : 0.84) * (1 - cerca * 0.62) * (0.72 + Math.random() * 0.28), ladea: (lado ? -1 : 1) * (2 + Math.random() * 7), f: Math.random() * 6, punta: i % 3 !== 1 };
+      return { x: lado ? PW - 2 - cerca * ancho : 2 + cerca * ancho, alto: PH * (chico ? 0.14 : 0.84) * (1 - cerca * 0.62) * (0.72 + Math.random() * 0.28), ladea: (lado ? -1 : 1) * (2 + Math.random() * 7), f: Math.random() * 6, punta: i % 3 !== 1 };
     }));
   }
 
@@ -92,7 +92,7 @@ export function montarFondo(cielo: HTMLCanvasElement, pie: HTMLCanvasElement, he
     antes = t; mover(); pintarCielo(); if (pieVisible) pintarPie();
   }
   const rehacer = () => { preparar(); pintar(); };
-  const mide = () => { bajo = heroe.getBoundingClientRect().bottom < innerHeight; };
+  const mide = () => { bajo = !heroe || heroe.getBoundingClientRect().bottom < innerHeight; };
   rehacer(); mide(); requestAnimationFrame(ciclo);
   addEventListener('scroll', mide, { passive: true });
   new IntersectionObserver(([e]) => { pieVisible = e!.isIntersecting; }).observe(pie);

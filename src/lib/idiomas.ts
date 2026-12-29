@@ -2,6 +2,7 @@ export const IDIOMAS = ['es', 'en', 'ja'] as const;
 export type Idioma = (typeof IDIOMAS)[number];
 export type Texto = Record<Idioma, string>;
 
+export const CODIGO: Texto = { es: 'ES', en: 'EN', ja: '日本語' };
 export const NOMBRE_IDIOMA: Texto = { es: 'Español', en: 'English', ja: '日本語' };
 const LOCAL: Texto = { es: 'es-MX', en: 'en-US', ja: 'ja-JP' };
 
@@ -42,12 +43,15 @@ const INTERFAZ = {
   formacion: { es: 'Formación', en: 'Education', ja: '学歴' },
   comunidad: { es: 'Comunidad', en: 'Community', ja: 'コミュニティ活動' },
   curso: { es: 'Cursos', en: 'Courses', ja: '受講コース' },
-  habilidades: { es: 'Con qué trabajo', en: 'What I work with', ja: '技術スキル' },
+  habilidades: { es: 'Herramientas', en: 'Tools', ja: '使用技術' },
   idiomas: { es: 'Idiomas', en: 'Languages', ja: '語学' },
   actualidad: { es: 'actualidad', en: 'present', ja: '現在' },
   'en-desarrollo': { es: 'En desarrollo', en: 'In development', ja: '開発中' },
   prototipo: { es: 'Prototipo', en: 'Prototype', ja: 'プロトタイプ' },
   terminado: { es: 'Terminado', en: 'Completed', ja: '完了' },
+  sitio: { es: 'Sitio', en: 'Site', ja: 'サイト' },
+  oscuro: { es: 'Modo oscuro', en: 'Dark mode', ja: 'ダークモード' },
+  pausar: { es: 'Pausar la animación', en: 'Pause animation', ja: 'アニメーションを止める' },
   codigo: { es: 'Código de este sitio', en: 'Source code of this site', ja: 'このサイトのソースコード' },
 } satisfies Record<string, Texto>;
 

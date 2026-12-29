@@ -37,6 +37,7 @@ El español es el original. `sello` guarda una huella del texto en español que 
 
 ## Reglas
 
+- Las herramientas y los datos destacados de la portada están en `src/contenido/perfil.yaml` (`habilidades` y `claves`). Una herramienta nueva muestra su logo si está en la lista de `src/componentes/Logo.astro`; si no, solo su nombre.
 - Sin emojis: íconos de Lucide. Uno nuevo se agrega a la lista de `src/componentes/Icono.astro`.
 - Cada cifra debe tener respaldo.
 - Nada de teléfono, domicilio ni documentos de identidad.

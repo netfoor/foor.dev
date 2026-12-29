@@ -76,6 +76,8 @@ const perfil = defineCollection({
     foto: image(),
     correo: z.email(),
     redes: z.array(z.strictObject({ nombre: z.string(), url: z.url() })),
+    /** Lo más importante, junto a la biografía de la portada. Íconos de src/componentes/Icono.astro. */
+    claves: z.array(z.strictObject({ icono: z.string(), titulo: texto, texto })),
     habilidades: z.array(z.strictObject({ grupo: texto, lista: z.array(z.string()) })),
     idiomas: z.array(z.strictObject({ idioma: texto, nivel: texto })),
   }),

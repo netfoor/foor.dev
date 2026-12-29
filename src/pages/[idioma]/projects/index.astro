@@ -10,6 +10,8 @@ const t = traductor(idioma);
 const fichas = await proyectos();
 ---
 <Base idioma={idioma} ruta="projects/" titulo={t('proyectos')}>
-  <h1>{t('proyectos')}</h1>
-  <div class="rejilla">{fichas.map((f) => <Tarjeta ficha={f} idioma={idioma} nivel="h2" />)}</div>
+  <section class="ancho lista">
+    <h1>{t('proyectos')}</h1>
+    <ul class="proyectos">{fichas.map((f) => <Tarjeta ficha={f} idioma={idioma} nivel="h2" />)}</ul>
+  </section>
 </Base>

@@ -1,4 +1,4 @@
-sello: "51956485d3db"
+sello: "09e1dd10aa12"
 nombre: { es: Fortino Romero Mantilla, en: Fortino Romero Mantilla, ja: フォルティーノ・ロメロ・マンティーヤ }
 papel:
   es: Estudiante de ingeniería de software en Puebla, México
@@ -37,11 +37,28 @@ redes:
   - { nombre: LinkedIn, url: "https://linkedin.com/in/fortino-romero-mantilla" }
   - { nombre: GitHub, url: "https://github.com/netfoor" }
   - { nombre: Instagram, url: "https://instagram.com/foor.rm" }
+claves:
+  - icono: trophy
+    titulo: { es: Premio Estatal de la Juventud 2026, en: State Youth Award 2026, ja: 2026年プエブラ州青年賞 }
+    texto: { es: "Innovación Tecnológica, Puebla", en: "Technological Innovation, Puebla", ja: 技術革新部門 }
+  - icono: plane
+    titulo: { es: Formación en Osaka, en: Training in Osaka, ja: 大阪での研修 }
+    texto: { es: "Mirai Innovation Research Institute, 2024", en: "Mirai Innovation Research Institute, 2024", ja: Mirai Innovation Research Institute、2024年 }
+  - icono: medal
+    titulo: { es: Ganador nacional ANUIES4MX, en: ANUIES4MX national winner, ja: 全国大会ANUIES4MX 受賞 }
+    texto: { es: "De unas 400 postulaciones, 2024", en: "From about 400 applications, 2024", ja: 応募約400件、2024年 }
+  - icono: graduation-cap
+    titulo: { es: Mejor promedio de la generación, en: Highest GPA of the class, ja: 最優秀の成績で修了 }
+    texto: { es: "Universidad Tecnológica de Puebla, 2025", en: "Universidad Tecnológica de Puebla, 2025", ja: プエブラ工科大学、2025年 }
 habilidades:
   - grupo: { es: Nube e infraestructura, en: Cloud and infrastructure, ja: クラウドとインフラ }
-    lista: [AWS, Terraform, AWS CDK, Docker, GitHub Actions, Linux]
+    lista: [AWS, Terraform, AWS CDK, Docker, Kubernetes, GitHub Actions, Linux]
+  - grupo: { es: Desarrollo con IA, en: AI-assisted development, ja: AIを活用した開発 }
+    lista: [Claude Code, Orca]
   - grupo: { es: Programación y datos, en: Programming and data, ja: プログラミングとデータ }
-    lista: [Python, TypeScript, Bash, Polars, MongoDB]
+    lista: [Python, uv, pandas, Polars, scikit-learn, MongoDB, Bash]
+  - grupo: { es: Web, en: Web, ja: Web }
+    lista: [TypeScript, Astro, React]
   - grupo: { es: Dispositivos, en: Devices, ja: デバイス }
     lista: [Raspberry Pi, ESP32]
 idiomas:

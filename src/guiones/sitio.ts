@@ -1,12 +1,31 @@
-import { montar } from './escena.ts';
-import { montarFondo } from './fondo.ts';
+import { montar } from '../estacion/escena.ts';
+import { montarFondo } from '../estacion/fondo.ts';
 
 const html = document.documentElement;
-const heroe = document.querySelector<HTMLElement>('.heroe')!;
-const escena = montar(heroe.querySelector('canvas')!);
-const fondo = montarFondo(document.querySelector('.cielo')!, document.querySelector('.juncos')!, heroe);
-const rehacer = () => { escena.rehacer(); fondo.rehacer(); };
-const oscuro = () => (html.dataset.tema ? html.dataset.tema === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches);
+const heroe = document.querySelector<HTMLElement>('.heroe');
+const capas = [
+  ...(heroe ? [montar(heroe.querySelector('canvas')!)] : []),
+  montarFondo(document.querySelector('.cielo')!, document.querySelector('.juncos')!, heroe),
+];
+const guardar = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };
+
+const sistema = matchMedia('(prefers-color-scheme: dark)');
+const oscuro = () => (html.dataset.tema ? html.dataset.tema === 'oscuro' : sistema.matches);
+const tema = document.querySelector<HTMLButtonElement>('[data-boton-tema]')!;
+const pausa = document.querySelector<HTMLButtonElement>('[data-boton-pausa]')!;
+const quieto = () => html.dataset.quieto === 'si';
+function marcar() {
+  tema.setAttribute('aria-pressed', String(oscuro()));
+  pausa.setAttribute('aria-pressed', String(quieto()));
+  for (const c of capas) c.pausar(quieto());
+}
+tema.addEventListener('click', () => {
+  html.dataset.tema = oscuro() ? 'claro' : 'oscuro'; guardar('tema', html.dataset.tema); marcar();
+  for (const c of capas) c.rehacer();
+});
+pausa.addEventListener('click', () => { html.dataset.quieto = quieto() ? 'no' : 'si'; guardar('quieto', html.dataset.quieto); marcar(); });
+sistema.addEventListener('change', marcar);
+marcar();
 
 // Los 24 periodos del calendario solar japonés (fechas aproximadas: varían un día según el año).
 const PERIODOS: [string, string, Record<string, string>][] = [
@@ -23,36 +42,12 @@ const PERIODOS: [string, string, Record<string, string>][] = [
   ['11-07', '立冬', { es: 'comienza el invierno', en: 'start of winter', ja: 'りっとう' }], ['11-22', '小雪', { es: 'nieve menor', en: 'lesser snow', ja: 'しょうせつ' }],
   ['12-07', '大雪', { es: 'nieve mayor', en: 'greater snow', ja: 'たいせつ' }], ['12-22', '冬至', { es: 'solsticio de invierno', en: 'winter solstice', ja: 'とうじ' }],
 ];
-function periodo() {
-  const e = html.dataset.estacion!;
-  const f = new Date();
+const kanji = document.querySelector('[data-kanji]');
+if (kanji) {
+  const e = html.dataset.estacion!, f = new Date();
   const hoy = `${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
-  const dia = e !== html.dataset.auto ? { primavera: '04-06', verano: '07-08', otono: '10-24', invierno: '12-23' }[e]! : hoy;
+  const dia = e === html.dataset.auto ? hoy : { primavera: '04-06', verano: '07-08', otono: '10-24', invierno: '12-23' }[e]!;
   const p = PERIODOS.filter(([d]) => d <= dia).at(-1) ?? PERIODOS.at(-1)!;
-  document.querySelector('[data-kanji]')!.textContent = p[1];
+  kanji.textContent = p[1];
   document.querySelector('[data-glosa]')!.textContent = p[2][html.lang]!;
 }
-
-function marcar() {
-  for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-pon]')) {
-    const [k, v] = b.dataset.pon!.split('=') as [string, string];
-    b.setAttribute('aria-pressed', String(html.dataset[k] === v));
-  }
-  document.querySelector('[data-tema-boton]')!.setAttribute('aria-pressed', String(oscuro()));
-  periodo();
-}
-const guardar = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } };
-
-for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-pon]')) b.addEventListener('click', () => {
-  const [k, v] = b.dataset.pon!.split('=') as [string, string];
-  html.dataset[k] = v;
-  try { sessionStorage.setItem(`p-${k}`, v); } catch { /* sin almacenamiento */ }
-  marcar(); rehacer();
-});
-document.querySelector('[data-tema-boton]')!.addEventListener('click', () => {
-  html.dataset.tema = oscuro() ? 'claro' : 'oscuro'; guardar('tema', html.dataset.tema); marcar(); rehacer();
-});
-const pausa = document.querySelector<HTMLButtonElement>('[data-pausa]')!;
-const pintarPausa = () => pausa.setAttribute('aria-pressed', String(escena.quieto));
-pausa.addEventListener('click', () => { escena.pausar(!escena.quieto); fondo.pausar(escena.quieto); pintarPausa(); });
-pintarPausa(); marcar();

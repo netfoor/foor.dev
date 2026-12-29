@@ -16,8 +16,8 @@ const CABEZA: Record<Estacion, [number, string[]]> = {
 const AJOLOTE = [
   '........................', '........................', '........................',
   '........OOOOOOOO........', '.G..G.OOLLLLLLBBOO.G..G.', '..G.gOLLLLBBBBBBBBOg.G..', '.GGgOLLBBBBBBBBBBBBOgGG.',
-  'G..gOLBKKBBBBBBKKBBOg..G', '.GggOBBKKBBBBBBKKBBOggG.', 'G.GgOBBKKBBBBBBKKBBOgG.G', '...gOBBBBBBBBBBBBBBOg...',
-  '.GG.OPPBKBBKKBBKBPPO.GG.', 'G..GOPPBBKKBBKKBBPPOG..G', '.....ODBBBBBBBBBBDO.....', '......OODDDDDDDDOO......',
+  'G..gOLBBBBBBBBBBBBBOg..G', '.GggOBBBBBBBBBBBBBBOggG.', 'G.GgOBBKKBBBBBBKKBBOgG.G', '...gOBBKKBBBBBBKKBBOg...',
+  '.GG.OPPPBBKBBKBBPPPO.GG.', 'G..GOPPPBBBKKBBBPPPOG..G', '.....ODBBBBBBBBBBDO.....', '......OODDDDDDDDOO......',
   '......OBOVVVVVVOBO......', '......OOBVVVVVVBOO......', '.......ODDDDDDDDO.......',
 ];
 const PIES: Record<Pose, string> = {
@@ -28,9 +28,7 @@ export function dibujo(estacion: Estacion, pose: Pose, parpadea = false): string
   const f = [...AJOLOTE, PIES[pose]];
   const [desde, gorro] = CABEZA[estacion];
   gorro.forEach((fila, j) => { f[j + desde] = [...f[j + desde]!].map((c, i) => (fila[i] === '.' ? c : fila[i])).join(''); });
-  if (parpadea || pose === 'duerme') {
-    f[7] = f[7]!.replaceAll('K', 'B'); f[8] = f[8]!.replaceAll('K', 'B'); f[9] = 'G.GgOBKKKBBBBBBKKKBOgG.G';
-  }
+  if (parpadea || pose === 'duerme') f[9] = f[9]!.replaceAll('K', 'B');
   if (estacion === 'invierno') {
     f[14] = '......ORRRRRRRRRRO......'; f[15] = '......OORwRRRRwROO......'; f[16] = '......OOBVVVVRRBOO......'; f[17] = '.......ODDDDDRwDO.......';
   }

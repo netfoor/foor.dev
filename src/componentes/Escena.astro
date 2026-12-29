@@ -1,0 +1,10 @@
+---
+// Portada con la escena de la estación. El dibujo es decorativo; el contenido va en el slot.
+interface Props { sekki?: boolean }
+const { sekki = false } = Astro.props;
+---
+<section class="heroe">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ancho"><slot /></div>
+  {sekki && <p class="sekki"><b lang="ja" data-kanji></b><span data-glosa></span></p>}
+</section>

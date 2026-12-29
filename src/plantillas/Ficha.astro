@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from './Base.astro';
+import Herramientas from '../componentes/Herramientas.astro';
 import Icono from '../componentes/Icono.astro';
 import Video from '../componentes/Video.astro';
 import { parrafos, type Ficha } from '../lib/contenido.ts';
@@ -14,8 +15,8 @@ const seccion = ficha.collection === 'logros' ? 'achievements' : 'projects';
 const ICONO_ESTADO = { 'en-desarrollo': 'hammer', prototipo: 'flask-conical', terminado: 'circle-check' };
 ---
 <Base idioma={idioma} ruta={`${seccion}/${ficha.id}/`} titulo={data.titulo[idioma]} descripcion={data.resumen[idioma]} imagen={data.foto.archivo}>
-  <article class="ficha">
-    <p><a href={`/${idioma}/${seccion}/`}>{t(ficha.collection === 'logros' ? 'logros' : 'proyectos')}</a></p>
+  <article class="ancho ficha">
+    <p class="volver"><a href={`/${idioma}/${seccion}/`}><Icono nombre="arrow-left" />{t(ficha.collection === 'logros' ? 'logros' : 'proyectos')}</a></p>
     <h1>{data.titulo[idioma]}</h1>
     <p class="entrada">{data.resumen[idioma]}</p>
     <dl class="datos">
@@ -27,9 +28,9 @@ const ICONO_ESTADO = { 'en-desarrollo': 'hammer', prototipo: 'flask-conical', te
             <div><dt>{t('papel')}</dt><dd>{ficha.data.papel[idioma]}</dd></div>
           </Fragment>}
     </dl>
-    <Image class="principal" src={data.foto.archivo} alt={data.foto.alt[idioma]} widths={[480, 800, 1200]} sizes="(min-width: 48rem) 44rem, 92vw" loading="eager" />
+    <Image class="principal" src={data.foto.archivo} alt={data.foto.alt[idioma]} widths={[480, 800, 1200, 1600]} sizes="(min-width: 62rem) 58rem, 92vw" loading="eager" />
     <div class="texto">{parrafos(data.cuerpo[idioma]).map((x) => <p>{x}</p>)}</div>
-    {ficha.collection === 'proyectos' && <Fragment><h2>{t('tecnologias')}</h2><ul class="fichas">{ficha.data.tecnologias.map((x) => <li>{x}</li>)}</ul></Fragment>}
+    {ficha.collection === 'proyectos' && <Fragment><h2>{t('tecnologias')}</h2><Herramientas lista={ficha.data.tecnologias} /></Fragment>}
     {data.videos.length > 0 && <Fragment><h2>{t('videos')}</h2>{data.videos.map((v) => <Video video={v} idioma={idioma} />)}</Fragment>}
     {data.galeria.length > 0 && <Fragment><h2>{t('fotos')}</h2><div class="galeria">{data.galeria.map((f) => <Image src={f.archivo} alt={f.alt[idioma]} widths={[320, 640, 1000]} sizes="(min-width: 48rem) 22rem, 92vw" />)}</div></Fragment>}
     {data.enlaces.length > 0 && <Fragment><h2>{t('enlaces')}</h2><ul class="enlaces">{data.enlaces.map((e) => <li><a href={e.url}><Icono nombre="arrow-up-right" />{e.texto[idioma]}</a></li>)}</ul></Fragment>}
