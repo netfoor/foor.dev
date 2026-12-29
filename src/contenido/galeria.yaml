@@ -1,4 +1,4 @@
-sello: "4216ca29d055"
+sello: "7fcb30a2f281"
 grupos:
   - titulo: { es: Formación en Osaka, en: Training in Osaka, ja: 大阪での研修 }
     fotos:
@@ -21,9 +21,14 @@ grupos:
       - { archivo: ../medios/galeria/lideres-aws.webp, pie: { es: Encuentro de líderes de AWS User Groups de México, en: Meetup of AWS User Group leaders from Mexico, ja: メキシコのAWS User Groupリーダーの集まり } }
   - titulo: { es: "Japón, 2024", en: "Japan, 2024", ja: 日本（2024年） }
     fotos:
+      - { archivo: ../medios/galeria/kobe-banca.webp, pie: { es: "Tarde en Kobe", en: "Afternoon in Kobe", ja: "神戸の午後" } }
       - { archivo: ../medios/galeria/castillo-osaka.webp, pie: { es: Castillo de Osaka, en: Osaka Castle, ja: 大阪城 } }
       - { archivo: ../medios/galeria/fushimi-inari.webp, pie: { es: "Fushimi Inari, Kioto", en: "Fushimi Inari, Kyoto", ja: 京都・伏見稲荷大社 } }
+      - { archivo: ../medios/galeria/otono-osaka.webp, pie: { es: "Otoño en el parque del Castillo de Osaka", en: "Autumn in Osaka Castle Park", ja: "秋の大阪城公園" } }
       - { archivo: ../medios/galeria/shinsekai.webp, pie: { es: "Shinsekai, Osaka", en: "Shinsekai, Osaka", ja: 大阪・新世界 } }
+      - { archivo: ../medios/galeria/castillo-osaka-amigos.webp, pie: { es: "Con amigos en el Castillo de Osaka", en: "With friends at Osaka Castle", ja: "大阪城で友人たちと" } }
+      - { archivo: ../medios/galeria/kobe-sendero.webp, pie: { es: "Entre flores en Kobe", en: "Among the flowers in Kobe", ja: "神戸の花畑で" } }
       - { archivo: ../medios/galeria/calles-kioto.webp, pie: { es: Calles de Kioto, en: Streets of Kyoto, ja: 京都の街並み } }
+      - { archivo: ../medios/galeria/kobe-flores.webp, pie: { es: "Jardín de flores en Kobe", en: "Flower garden in Kobe", ja: "神戸の花の庭園" } }
       - { archivo: ../medios/galeria/tokio.webp, pie: { es: Tokio desde la Torre de Tokio, en: Tokyo from Tokyo Tower, ja: 東京タワーからの眺め } }
       - { archivo: ../medios/galeria/asakusa.webp, pie: { es: "Asakusa, Tokio", en: "Asakusa, Tokyo", ja: 東京・浅草 } }
