@@ -1,48 +1,38 @@
-/** Personajes en pixeles. Cada letra es un color; el punto, transparente. */
+/** El ajolote en pixeles. Cada letra es un color; el punto, transparente. */
 export type Estacion = 'primavera' | 'verano' | 'otono' | 'invierno';
 export type Pose = 'pasoA' | 'pasoB' | 'parado' | 'duerme' | 'salta';
-export type Nombre = 'ajolote' | 'mikan';
 
-const ROPA = { p: '#f7a8c0', Y: '#ffe07a', H: '#f2dc9a', h: '#d3b566', R: '#3f74d6', r: '#d4452c', W: '#ffffff', w: '#cfd9e8', K: '#2a1608' };
-export const COLORES: Record<Nombre, Record<string, string>> = {
-  mikan: { ...ROPA, O: '#4a2a12', B: '#f5a83a', L: '#ffd07a', D: '#d9822b', P: '#f2796b' },
-  ajolote: { ...ROPA, O: '#6b2c3e', B: '#f7b9c4', L: '#ffdde1', D: '#e58f9f', P: '#f27d92', G: '#e2506e', g: '#b8324f', V: '#fff0ee', K: '#2b1118' },
+export const COLORES: Record<string, string> = {
+  O: '#6b2c3e', B: '#f9c6cf', L: '#ffe3e6', D: '#e99cab', P: '#f58ea0', G: '#e2506e', g: '#b8324f', V: '#fff0ee', K: '#1c0d12',
+  p: '#f7a8c0', Y: '#ffe07a', H: '#f2dc9a', h: '#d3b566', R: '#3f74d6', r: '#d4452c', W: '#ffffff', w: '#cfd9e8',
 };
-const CABEZA: Record<Estacion, string[]> = {
-  primavera: ['.......pp.......', '......pYYp......', '.......pp.......'],
-  verano: ['................', '.....HHHHHH.....', '....HHHHHHHH....', '....rrrrrrrr....', '.HHhhhhhhhhhhHH.'],
-  otono: ['......r.r.r.....', '......rrrrr.....', '........r.......'],
-  invierno: ['.......WW.......', '......RRRR......', '.....RRRRRR.....', '....RRRRRRRR....', '....WwWwWwWw....'],
+/** Lo que lleva en la cabeza y la fila donde empieza. */
+const CABEZA: Record<Estacion, [number, string[]]> = {
+  primavera: [2, ['.............pp.........', '............pYYp........', '.............pp.........']],
+  verano: [0, ['.........HHHHHH.........', '........HHHHHHHH........', '........rrrrrrrr........', '.....HHhhhhhhhhhhHH.....']],
+  otono: [1, ['..........r.r.r.........', '..........rrrrr.........', '............r...........']],
+  invierno: [0, ['...........WW...........', '..........RRRR..........', '.........RRRRRR.........', '........RRRRRRRR........', '.......WwWwWwWwWw.......']],
 };
-
-const MIKAN = [
-  '................', '................', '................',
-  '.....OOOOOO.....', '....OLLLLBBO....', '...OLLBBBBBBO...', '..OLBBBBBBBBBO..', '..OBBKBBBBKBBO..', '.OBBBKBBBBKBBBO.',
-  '.OBPPBBKKBBPPBO.', '.OBBBBBBBBBBBBO.', '.OBBBBBBBBBBBDO.', '..ODDDDDDDDDDO..', '...OOOOOOOOOO...',
-];
 const AJOLOTE = [
-  '....................', '....................', '....................',
-  'G..G............G..G', '.g..G..........G..g.', '.GG.gOOOOOOOOOOg.GG.', 'G.gGOLLLLLLLBBBOGg.G', '.GGOLLBBBBBBBBBBOGG.',
-  '..gOLBKBBBBBBKBBOg..', '.GGOBBKBBBBBBKBBOGG.', 'G.gOPPBKBBBBKBPPOg.G', '...OBBBBKKKKBBBBO...', '....ODDDDDDDDDDO....',
-  '....OOBBBBBBBBOO....', '...OBOBVVVVVVBOBO...', '...OOOBVVVVVVBOOO...', '.....ODDDDDDDDO.....',
+  '........................', '........................', '........................',
+  '........OOOOOOOO........', '.G..G.OOLLLLLLBBOO.G..G.', '..G.gOLLLLBBBBBBBBOg.G..', '.GGgOLLBBBBBBBBBBBBOgGG.',
+  'G..gOLBKKBBBBBBKKBBOg..G', '.GggOBBKKBBBBBBKKBBOggG.', 'G.GgOBBKKBBBBBBKKBBOgG.G', '...gOBBBBBBBBBBBBBBOg...',
+  '.GG.OPPBKBBKKBBKBPPO.GG.', 'G..GOPPBBKKBBKKBBPPOG..G', '.....ODBBBBBBBBBBDO.....', '......OODDDDDDDDOO......',
+  '......OBOVVVVVVOBO......', '......OOBVVVVVVBOO......', '.......ODDDDDDDDO.......',
 ];
-const PIES: Record<Nombre, Record<Pose, string>> = {
-  mikan: { pasoA: '....OO..........', pasoB: '..........OO....', parado: '....OO....OO....', duerme: '................', salta: '...OO......OO...' },
-  ajolote: { pasoA: '.....OOO............', pasoB: '............OOO.....', parado: '.....OOO....OOO.....', duerme: '......OOOOOOOO......', salta: '....OO........OO....' },
+const PIES: Record<Pose, string> = {
+  pasoA: '........OOO.............', pasoB: '.............OOO........', parado: '........OOO..OOO........', duerme: '........OOOOOOOO........', salta: '.......OO......OO.......',
 };
 
-export function dibujo(quien: Nombre, estacion: Estacion, pose: Pose, parpadea = false): string[] {
-  const mikan = quien === 'mikan';
-  const f = [...(mikan ? MIKAN : AJOLOTE), PIES[quien][pose]];
-  const [dx, dy] = mikan ? [0, 0] : [2, 2];
-  CABEZA[estacion].forEach((fila, j) => {
-    f[j + dy] = [...f[j + dy]!].map((c, i) => { const k = fila[i - dx]; return k && k !== '.' ? k : c; }).join('');
-  });
-  const ojos = mikan ? 7 : 8;
-  if (parpadea || pose === 'duerme') { f[ojos] = f[ojos]!.replaceAll('K', 'B'); f[ojos + 1] = mikan ? '.OBBKKBBBBKKBBO.' : '.GGOBKKBBBBBBKKBOGG.'; }
+export function dibujo(estacion: Estacion, pose: Pose, parpadea = false): string[] {
+  const f = [...AJOLOTE, PIES[pose]];
+  const [desde, gorro] = CABEZA[estacion];
+  gorro.forEach((fila, j) => { f[j + desde] = [...f[j + desde]!].map((c, i) => (fila[i] === '.' ? c : fila[i])).join(''); });
+  if (parpadea || pose === 'duerme') {
+    f[7] = f[7]!.replaceAll('K', 'B'); f[8] = f[8]!.replaceAll('K', 'B'); f[9] = 'G.GgOBKKKBBBBBBKKKBOgG.G';
+  }
   if (estacion === 'invierno') {
-    if (mikan) { f[10] = '.ORRRRRRRRRRRRO.'; f[11] = '.ORwRRRRRRRwRRO.'; f[12] = '..ODDDDDDDRRDO..'; f[13] = '...OOOOOOORRO...'; }
-    else { f[12] = '....ORRRRRRRRRRO....'; f[13] = '....OORwRRRRwROO....'; f[14] = '...OBOBVVVVRRBOBO...'; f[15] = '...OOOBVVVVRwBOOO...'; }
+    f[14] = '......ORRRRRRRRRRO......'; f[15] = '......OORwRRRRwROO......'; f[16] = '......OOBVVVVRRBOO......'; f[17] = '.......ODDDDDRwDO.......';
   }
   return f;
 }

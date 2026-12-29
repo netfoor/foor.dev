@@ -1,7 +1,11 @@
 import { montar } from './escena.ts';
+import { montarFondo } from './fondo.ts';
 
 const html = document.documentElement;
-const escena = montar(document.querySelector('canvas')!, [...document.querySelectorAll<HTMLElement>('[data-tapa]')]);
+const heroe = document.querySelector<HTMLElement>('.heroe')!;
+const escena = montar(heroe.querySelector('canvas')!);
+const fondo = montarFondo(document.querySelector('.cielo')!, document.querySelector('.juncos')!, heroe);
+const rehacer = () => { escena.rehacer(); fondo.rehacer(); };
 const oscuro = () => (html.dataset.tema ? html.dataset.tema === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches);
 
 // Los 24 periodos del calendario solar japonés (fechas aproximadas: varían un día según el año).
@@ -43,12 +47,12 @@ for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-pon]')
   const [k, v] = b.dataset.pon!.split('=') as [string, string];
   html.dataset[k] = v;
   try { sessionStorage.setItem(`p-${k}`, v); } catch { /* sin almacenamiento */ }
-  marcar(); escena.rehacer();
+  marcar(); rehacer();
 });
 document.querySelector('[data-tema-boton]')!.addEventListener('click', () => {
-  html.dataset.tema = oscuro() ? 'claro' : 'oscuro'; guardar('tema', html.dataset.tema); marcar(); escena.rehacer();
+  html.dataset.tema = oscuro() ? 'claro' : 'oscuro'; guardar('tema', html.dataset.tema); marcar(); rehacer();
 });
 const pausa = document.querySelector<HTMLButtonElement>('[data-pausa]')!;
 const pintarPausa = () => pausa.setAttribute('aria-pressed', String(escena.quieto));
-pausa.addEventListener('click', () => { escena.pausar(!escena.quieto); pintarPausa(); });
+pausa.addEventListener('click', () => { escena.pausar(!escena.quieto); fondo.pausar(escena.quieto); pintarPausa(); });
 pintarPausa(); marcar();

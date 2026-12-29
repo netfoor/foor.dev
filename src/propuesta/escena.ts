@@ -1,6 +1,6 @@
 /** El mismo lugar en las cuatro estaciones, en pixeles. El volcán es el Popocatépetl. */
-import { HOJAS, PETALOS, TONOS } from './hojas.ts';
-import { COLORES, dibujo, type Estacion, type Nombre, type Pose } from './personaje.ts';
+import { HOJAS, PETALOS, pintarHoja, TONOS } from './hojas.ts';
+import { COLORES, dibujo, type Estacion, type Pose } from './personaje.ts';
 
 type Paleta = { monte: string; cumbre: string; loma: string; suelo: string; orilla: string; tronco: string; copa: [string, string, string]; cae: string[]; astro: string; farol: string; luz: string };
 const DIA: Record<Estacion, Paleta> = {
@@ -18,14 +18,13 @@ const NOCHE: Record<Estacion, Paleta> = {
 
 const azar = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 type Grano = { x: number; y: number; v: number; f: number; t: number; c: string; tono: [string, string, string] };
-type Tope = { x: number; y: number; w: number; capa: Float32Array };
 
-export function montar(lienzo: HTMLCanvasElement, tapas: HTMLElement[]) {
+export function montar(lienzo: HTMLCanvasElement) {
   const html = document.documentElement;
   const g = lienzo.getContext('2d')!;
   const fondo = document.createElement('canvas');
   let W = 0, H = 0, U = 4, piso = 0, noche = false, estacion: Estacion = 'invierno', pal = DIA.invierno;
-  let nieve = new Float32Array(0), topes: Tope[] = [];
+  let nieve = new Float32Array(0);
   let granos: Grano[] = [], caidos: { x: number; y: number; c: string; l: string }[] = [], reloj = 0;
   const yo = { x: 0, dir: 1, pose: 'parado' as Pose, hasta: 90, alto: 0, v: 0 };
 
@@ -121,13 +120,9 @@ export function montar(lienzo: HTMLCanvasElement, tapas: HTMLElement[]) {
     if (estacion === 'otono' || estacion === 'primavera') for (let i = 0; i < 46; i++) {
       const cerca = i < 28; caidos.push({ x: cerca ? W * 0.13 + (azar(i + 5) - 0.5) * 70 : azar(i + 5) * W, y: piso + Math.floor(azar(i + 77) * 4), ...hoja() });
     }
-    topes = tapas.slice(0, html.dataset.enlaces === 'boton' ? 1 : undefined).map((e) => {
-      const b = e.getBoundingClientRect(), w = Math.round(b.width / U);
-      return { x: Math.round((b.left - caja.left) / U), y: Math.round((b.top - caja.top) / U), w, capa: new Float32Array(w).map((_, i) => (i > 1 && i < w - 2 ? 1 : 0)) };
-    }).filter((x) => x.w);
     const cuantos = estacion === 'invierno' ? W * 0.24 : estacion === 'verano' ? (noche ? 16 : 0) : W * (estacion === 'otono' ? 0.1 : 0.12);
     granos = Array.from({ length: Math.round(cuantos) }, (_, i) => nuevo(i, true));
-    yo.x = yo.x ? Math.min(yo.x, W - 24) : W * (chico ? 0.4 : 0.42);
+    yo.x = yo.x ? Math.min(yo.x, W - 26) : W * (chico ? 0.4 : 0.42);
   }
 
   function hoja() {
@@ -137,10 +132,9 @@ export function montar(lienzo: HTMLCanvasElement, tapas: HTMLElement[]) {
 
   function nuevo(i: number, inicio = false): Grano {
     const c = pal.cae[i % pal.cae.length] ?? '#fff';
-    const tono = TONOS[estacion === 'otono' ? ['rojo', 'naranja', 'oro', 'oro', 'rojo', 'naranja'][i % 6]! : i % 2 ? 'rosa' : 'rosaFuerte']!;
+    const tono = TONOS[estacion === 'otono' ? ['rojo', 'naranja', 'oro'][i % 3]! : i % 2 ? 'rosa' : 'rosaFuerte']!;
     if (estacion === 'verano') return { x: Math.random() * W, y: piso - 4 - Math.random() * 34, v: 0, f: Math.random() * 6, t: 1, c, tono };
-    const sobre = estacion === 'invierno' && Math.random() < 0.18 && topes[Math.floor(Math.random() * topes.length)];
-    return { x: sobre ? sobre.x + Math.random() * sobre.w : Math.random() * (W + 30) - 15, y: inicio ? Math.random() * piso : -2, v: 0.16 + Math.random() * (estacion === 'invierno' ? 0.32 : 0.2), f: Math.random() * 6, t: estacion === 'invierno' ? (Math.random() < 0.3 ? 2 : 1) : i % 6, c, tono };
+    return { x: Math.random() * (W + 30) - 15, y: inicio ? Math.random() * piso : -2, v: 0.16 + Math.random() * (estacion === 'invierno' ? 0.32 : 0.2), f: Math.random() * 6, t: estacion === 'invierno' ? (Math.random() < 0.3 ? 2 : 1) : i % 6, c, tono };
   }
 
   function mover() {
@@ -148,12 +142,6 @@ export function montar(lienzo: HTMLCanvasElement, tapas: HTMLElement[]) {
     granos.forEach((p, i) => {
       if (estacion === 'verano') { p.x += Math.sin(reloj / 22 + p.f) * 0.3; p.y += Math.cos(reloj / 31 + p.f * 2) * 0.2; return; }
       p.y += p.v; p.x += Math.sin(reloj / 26 + p.f) * (estacion === 'invierno' ? 0.16 : 0.34) - 0.05;
-      if (estacion === 'invierno') for (const { x, y, w, capa } of topes) {
-        const k = Math.floor(p.x) - x;
-        if (k < 0 || k >= w || p.y < y - capa[k]! - 1 || p.y > y + 1) continue;
-        if (capa[k]! < Math.min(4, k + 0.5, w - k - 0.5)) capa[k]! += 0.5;
-        granos[i] = nuevo(i); return;
-      }
       if (p.y >= piso - (nieve[Math.floor(p.x)] ?? 0)) {
         const x = Math.floor(p.x);
         if (estacion === 'invierno') { if (x >= 0 && x < W && nieve[x]! < 3.4) nieve[x]! += 0.25; }
@@ -171,7 +159,7 @@ export function montar(lienzo: HTMLCanvasElement, tapas: HTMLElement[]) {
     }
     if (yo.pose === 'pasoA' && !yo.alto) {
       yo.x += yo.dir * 0.3;
-      if (yo.x > W * 0.78 - 16) yo.dir = -1;
+      if (yo.x > W * 0.78 - 24) yo.dir = -1;
       if (yo.x < W * 0.24) yo.dir = 1;
     }
   }
@@ -185,23 +173,21 @@ export function montar(lienzo: HTMLCanvasElement, tapas: HTMLElement[]) {
     if (estacion === 'verano') for (let i = 0; i < W; i++) { const h = Math.round(1 + Math.sin(i / 7 + reloj / 30) * 0.9); if (h > 0) px(g, i, piso - h, 1, h, noche ? '#4f8794' : '#ffffff'); }
     if (estacion === 'invierno') {
       for (let i = 0; i < W; i++) { const h = Math.round(nieve[i]!); if (h) px(g, i, piso - h + 1, 1, h, noche ? '#dfe8f4' : '#ffffff'); if (h && !noche) px(g, i, piso - h, 1, 1, '#c3d1e2'); }
-      for (const { x, y, capa } of topes) capa.forEach((h, i) => { const n = Math.round(h); if (n) { px(g, x + i, y - n, 1, n + 1, noche ? '#f2f6fc' : '#ffffff'); px(g, x + i, noche ? y - 1 : y - n - 1, 1, 1, '#b9c9de'); } });
     }
     for (const h of caidos) { px(g, h.x, h.y, 3, 1, h.c); px(g, h.x + 1, h.y - 1, 1, 1, h.l); }
     const parpadea = reloj % 70 < 3;
     const pose: Pose = yo.alto > 0 ? 'salta' : yo.pose === 'pasoA' ? (Math.floor(reloj / 5) % 2 ? 'pasoA' : 'pasoB') : yo.pose;
-    const quien = html.dataset.personaje as Nombre, m = dibujo(quien, estacion, pose, parpadea);
+    const m = dibujo(estacion, pose, parpadea);
     const suelo = piso + 4, brinco = pose === 'pasoB' ? 1 : 0;
-    px(g, yo.x + 3, suelo, m[0]!.length - 6, 1, noche ? 'rgb(0 0 0 / .45)' : 'rgb(60 50 40 / .18)');
-    m.forEach((fila, j) => [...fila].forEach((k, i) => { if (k !== '.') px(g, yo.x + (yo.dir > 0 ? i : fila.length - 1 - i), suelo - m.length + 1 + j - brinco - yo.alto, 1, 1, COLORES[quien][k]!); }));
+    px(g, yo.x + 6, suelo, m[0]!.length - 12, 1, noche ? 'rgb(0 0 0 / .45)' : 'rgb(60 50 40 / .18)');
+    m.forEach((fila, j) => [...fila].forEach((k, i) => { if (k !== '.') px(g, yo.x + (yo.dir > 0 ? i : fila.length - 1 - i), suelo - m.length + 1 + j - brinco - yo.alto, 1, 1, COLORES[k]!); }));
     if (pose === 'duerme') { const z = Math.floor(reloj / 14) % 3; for (let i = 0; i <= z; i++) { const X = yo.x + m[0]!.length - 1 + i * 4, Y = suelo - 16 - i * 5; px(g, X, Y, 3, 1, '#7f8fb0'); px(g, X + 1, Y + 1, 1, 1, '#7f8fb0'); px(g, X, Y + 2, 3, 1, '#7f8fb0'); } }
     for (const p of granos) {
       if (estacion === 'verano') { const a = Math.max(0, Math.sin(reloj / 18 + p.f * 3)); g.globalAlpha = a * 0.25; px(g, p.x - 1, p.y - 1, 3, 3, p.c); g.globalAlpha = a; px(g, p.x, p.y, 1, 1, p.c); g.globalAlpha = 1; continue; }
       if (estacion === 'invierno') { px(g, p.x, p.y, p.t, p.t, p.c); continue; }
       const giros = estacion === 'otono' ? HOJAS[p.t]! : PETALOS[p.t % 3]!;
       const d = giros[Math.floor(reloj / 9 + p.f * 5) % giros.length]!;
-      const X = p.x - d[0]!.length / 2, Y = p.y - d.length;
-      d.forEach((fila, y) => [...fila].forEach((k, x) => { if (k !== '.') px(g, Math.round(X) + x, Math.round(Y) + y, 1, 1, p.tono[k === 'X' ? 0 : k === 'o' ? 1 : 2]); }));
+      pintarHoja(g, d, p.x, p.y, p.tono);
     }
   }
 
@@ -221,7 +207,7 @@ export function montar(lienzo: HTMLCanvasElement, tapas: HTMLElement[]) {
   // Un clic sobre el personaje lo despierta y lo hace brincar.
   lienzo.parentElement!.addEventListener('click', (e) => {
     const c = lienzo.getBoundingClientRect(), x = (e.clientX - c.left) / U, y = (e.clientY - c.top) / U;
-    if (x > yo.x - 3 && x < yo.x + 20 && y > piso - 16 && !yo.alto) { yo.v = 2.4; yo.pose = 'parado'; yo.hasta = reloj + 60; }
+    if (x > yo.x - 3 && x < yo.x + 27 && y > piso - 18 && !yo.alto) { yo.v = 2.4; yo.pose = 'parado'; yo.hasta = reloj + 60; }
   });
   return { rehacer, pausar: (p: boolean) => { quieto = p; }, get quieto() { return quieto; } };
 }

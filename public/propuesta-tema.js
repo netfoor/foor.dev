@@ -8,6 +8,6 @@
   var m = new Date().getMonth();
   h.dataset.auto = m >= 2 && m <= 4 ? 'primavera' : m >= 5 && m <= 7 ? 'verano' : m >= 8 && m <= 10 ? 'otono' : 'invierno';
   h.dataset.estacion = lee('estacion') || h.dataset.auto;
-  var base = { personaje: 'ajolote', iconos: 'limpio', titulos: 'sobrio', enlaces: 'chips' };
+  var base = { titulos: 'sobrio', fondo: 'pagina' };
   for (var k in base) h.dataset[k] = lee(k) || base[k];
 })();
