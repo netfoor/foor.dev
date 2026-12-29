@@ -1,4 +1,4 @@
-sello: "778c688dbf8d"
+sello: "31f359accf18"
 fecha: "2026"
 destacado: true
 orden: 1
@@ -31,7 +31,7 @@ cuerpo:
     機器からデータが届かなくなった場合も沈黙せず、「判断できない」と明示します。
 foto:
   archivo: ../../medios/aguaviso/equipo.webp
-  alt: { es: Dibujo del equipo que mide la lluvia, junto a un arroyo, en: Illustration of the rain-measuring device beside a stream, ja: 小川のそばで雨量を測る装置のイメージ図 }
+  alt: { es: Dibujo del equipo que mide la lluvia junto a un arroyo, en: Illustration of the rain-measuring device beside a stream, ja: 小川のそばで雨量を測る装置のイメージ図 }
 videos:
   - tipo: propio
     id: aguaviso-presentacion
