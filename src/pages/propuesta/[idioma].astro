@@ -3,7 +3,8 @@
 import '../../propuesta/propuesta.css';
 import { Image } from 'astro:assets';
 import Icono from '../../componentes/Icono.astro';
-import Pixel from '../../propuesta/Pixel.astro';
+import Dibujo from '../../propuesta/Dibujo.astro';
+import Logo from '../../propuesta/Logo.astro';
 import { logros, parrafos, perfil, proyectos } from '../../lib/contenido.ts';
 import { fechaLarga, IDIOMAS, rutasPorIdioma, traductor, type Idioma, type Texto } from '../../lib/idiomas.ts';
 
@@ -14,26 +15,29 @@ const p = await perfil();
 const l = (await logros()).filter((x) => x.data.destacado);
 const y = (await proyectos()).filter((x) => x.data.destacado);
 const CORTO: Texto = { es: 'ES', en: 'EN', ja: '日本語' };
-const T = {
-  yo: [{ es: '¿Quién', en: 'Who', ja: '自己' }, { es: 'soy?', en: 'am I?', ja: '紹介' }],
-  pro: [{ es: 'Proyectos', en: 'Featured', ja: '主な' }, { es: 'destacados', en: 'projects', ja: 'プロジェクト' }],
-  log: [{ es: 'Logros y', en: 'Awards and', ja: '受賞・' }, { es: 'reconocimientos', en: 'recognitions', ja: '実績' }],
-  hab: [{ es: 'Con qué', en: 'What I', ja: '技術' }, { es: 'trabajo', en: 'work with', ja: 'スキル' }],
-} satisfies Record<string, [Texto, Texto]>;
-const CLAVES: { icono: string; titulo: Texto; texto: Texto }[] = [
-  { icono: 'premio', titulo: { es: 'Premio Estatal de la Juventud 2026', en: 'State Youth Award 2026', ja: '2026年プエブラ州青年賞' }, texto: { es: 'Innovación Tecnológica, Puebla', en: 'Technological Innovation, Puebla', ja: '技術革新部門' } },
-  { icono: 'torii', titulo: { es: 'Formación en Osaka', en: 'Training in Osaka', ja: '大阪での研修' }, texto: { es: 'Mirai Innovation Research Institute, 2024', en: 'Mirai Innovation Research Institute, 2024', ja: 'Mirai Innovation Research Institute、2024年' } },
-  { icono: 'medalla', titulo: { es: 'Ganador nacional ANUIES4MX', en: 'ANUIES4MX national winner', ja: '全国大会ANUIES4MX 受賞' }, texto: { es: 'De unas 400 postulaciones, 2024', en: 'From about 400 applications, 2024', ja: '応募約400件、2024年' } },
-  { icono: 'birrete', titulo: { es: 'Mejor promedio de la generación', en: 'Highest GPA of the class', ja: '最優秀の成績で修了' }, texto: { es: 'Universidad Tecnológica de Puebla, 2025', en: 'Universidad Tecnológica de Puebla, 2025', ja: 'プエブラ工科大学、2025年' } },
+const T: Record<'yo' | 'pro' | 'log' | 'hab', { sello: string; corto: Texto; largo: [Texto, Texto] }> = {
+  yo: { sello: '人', corto: { es: 'Sobre mí', en: 'About me', ja: '自己紹介' }, largo: [{ es: '¿Quién', en: 'Who', ja: '自己' }, { es: 'soy?', en: 'am I?', ja: '紹介' }] },
+  pro: { sello: '作', corto: { es: 'Proyectos', en: 'Projects', ja: 'プロジェクト' }, largo: [{ es: 'Proyectos', en: 'Featured', ja: '主な' }, { es: 'destacados', en: 'projects', ja: 'プロジェクト' }] },
+  log: { sello: '賞', corto: { es: 'Logros', en: 'Achievements', ja: '受賞・実績' }, largo: [{ es: 'Logros y', en: 'Awards and', ja: '受賞・' }, { es: 'reconocimientos', en: 'recognitions', ja: '実績' }] },
+  hab: { sello: '技', corto: { es: 'Herramientas', en: 'Tools', ja: '使用技術' }, largo: [{ es: 'Con qué', en: 'What I', ja: '技術' }, { es: 'trabajo', en: 'work with', ja: 'スキル' }] },
+};
+const CLAVES: { icono: string; limpio: string; titulo: Texto; texto: Texto }[] = [
+  { icono: 'premio', limpio: 'trophy', titulo: { es: 'Premio Estatal de la Juventud 2026', en: 'State Youth Award 2026', ja: '2026年プエブラ州青年賞' }, texto: { es: 'Innovación Tecnológica, Puebla', en: 'Technological Innovation, Puebla', ja: '技術革新部門' } },
+  { icono: 'torii', limpio: 'plane', titulo: { es: 'Formación en Osaka', en: 'Training in Osaka', ja: '大阪での研修' }, texto: { es: 'Mirai Innovation Research Institute, 2024', en: 'Mirai Innovation Research Institute, 2024', ja: 'Mirai Innovation Research Institute、2024年' } },
+  { icono: 'medalla', limpio: 'medal', titulo: { es: 'Ganador nacional ANUIES4MX', en: 'ANUIES4MX national winner', ja: '全国大会ANUIES4MX 受賞' }, texto: { es: 'De unas 400 postulaciones, 2024', en: 'From about 400 applications, 2024', ja: '応募約400件、2024年' } },
+  { icono: 'birrete', limpio: 'graduation-cap', titulo: { es: 'Mejor promedio de la generación', en: 'Highest GPA of the class', ja: '最優秀の成績で修了' }, texto: { es: 'Universidad Tecnológica de Puebla, 2025', en: 'Universidad Tecnológica de Puebla, 2025', ja: 'プエブラ工科大学、2025年' } },
 ];
-// Niveles que ya mostraba el sitio anterior. Lo que no tiene nivel solo sale en la vista sin niveles.
-const NIVEL: Record<string, Texto> = { alto: { es: 'Avanzado', en: 'Advanced', ja: '上級' }, medio: { es: 'Intermedio', en: 'Intermediate', ja: '中級' }, bajo: { es: 'Principiante', en: 'Beginner', ja: '初級' } };
-const HABILIDADES: [string, string?][] = [['AWS', 'alto'], ['Linux', 'alto'], ['Terraform', 'medio'], ['Docker', 'medio'], ['Python', 'medio'], ['Kubernetes', 'bajo'], ['TypeScript'], ['GitHub Actions'], ['Polars'], ['MongoDB'], ['Raspberry Pi'], ['ESP32']];
+const titulo = (k: keyof typeof T) => {
+  const { sello, corto, largo: [a, b] } = T[k];
+  return `<span class="sello" lang="ja" aria-hidden="true">${sello}</span><span class="corto">${corto[i]}</span><span class="largo"><span class="uno">${a[i]}</span>${i === 'ja' ? '' : ' '}<span class="dos">${b[i]}</span></span>`;
+};
+const HABILIDADES = ['AWS', 'Linux', 'Terraform', 'Docker', 'Python', 'Kubernetes', 'TypeScript', 'GitHub Actions', 'Polars', 'MongoDB', 'Raspberry Pi', 'ESP32'];
 const REVISAR = [
   ['Estación', 'estacion', [['primavera', 'Primavera'], ['verano', 'Verano'], ['otono', 'Otoño'], ['invierno', 'Invierno']]],
-  ['Modo oscuro', 'noche', [['negro', 'Negro'], ['azul', 'Azul']]],
-  ['Personaje', 'personaje', [['nuevo', 'Mikan'], ['oficina', 'Oficina']]],
-  ['Habilidades', 'nivel', [['si', 'Con nivel'], ['no', 'Solo íconos']]],
+  ['Personaje', 'personaje', [['ajolote', 'Ajolote'], ['mikan', 'Mikan']]],
+  ['Títulos', 'titulos', [['sobrio', 'Sobrio'], ['sello', 'Con sello'], ['colores', 'Dos colores']]],
+  ['Íconos', 'iconos', [['limpio', 'Limpios'], ['pixel', 'Pixel con detalle']]],
+  ['Enlaces', 'enlaces', [['chips', 'Chips'], ['boton', 'Botón']]],
 ] as const;
 ---
 <!doctype html>
@@ -67,19 +71,19 @@ const REVISAR = [
           <h1>{p.nombre[i]}</h1>
           <p class="papel">{p.papel[i]}</p>
           <p class="frase">{p.frase[i]}</p>
-          <p class="acciones"><a class="boton" data-tapa href={`mailto:${p.correo}`}><Icono nombre="mail" />{t('escribir')}</a>{p.redes.slice(0, 2).map((r) => <a href={r.url}>{r.nombre}</a>)}</p>
+          <p class="acciones"><a data-tapa href={`mailto:${p.correo}`}><Icono nombre="mail" />{t('escribir')}</a>{p.redes.slice(0, 2).map((r) => <a data-tapa href={r.url}><Logo nombre={r.nombre} />{r.nombre}</a>)}</p>
         </div>
         <p class="sekki"><b lang="ja" data-kanji></b><span data-glosa></span></p>
         <button class="pausa" type="button" data-pausa aria-pressed="false"><span class="oculto">{({ es: 'Pausar la animación', en: 'Pause animation', ja: 'アニメーションを止める' })[i]}</span><span class="pause"><Icono nombre="pause" /></span><span class="play"><Icono nombre="play" /></span></button>
       </section>
 
       <section class="ancho yo" id="yo">
-        <div><h2><span class="uno">{T.yo[0][i]}</span>{i !== 'ja' && ' '}<span class="dos">{T.yo[1][i]}</span></h2>{parrafos(p.biografia[i]).map((x) => <p>{x}</p>)}</div>
-        <ul class="claves">{CLAVES.map((c) => <li><Pixel nombre={c.icono} lado={48} /><div><h3>{c.titulo[i]}</h3><p>{c.texto[i]}</p></div></li>)}</ul>
+        <div><h2 set:html={titulo('yo')} />{parrafos(p.biografia[i]).map((x) => <p>{x}</p>)}</div>
+        <ul class="claves">{CLAVES.map((c) => <li><span class="en-limpio"><Icono nombre={c.limpio} /></span><Dibujo nombre={c.icono} /><div><h3>{c.titulo[i]}</h3><p>{c.texto[i]}</p></div></li>)}</ul>
       </section>
 
       <section class="ancho" id="proyectos">
-        <div class="titulo"><h2><span class="uno">{T.pro[0][i]}</span>{i !== 'ja' && ' '}<span class="dos">{T.pro[1][i]}</span></h2></div>
+        <div class="titulo"><h2 set:html={titulo('pro')} /></div>
         <ul class="proyectos">{y.map((f) => f.collection === 'proyectos' && (
           <li>
             <Image src={f.data.foto.archivo} alt="" width={720} height={450} fit="cover" />
@@ -93,7 +97,7 @@ const REVISAR = [
       </section>
 
       <section class="ancho" id="logros">
-        <div class="titulo"><h2><span class="uno">{T.log[0][i]}</span>{i !== 'ja' && ' '}<span class="dos">{T.log[1][i]}</span></h2></div>
+        <div class="titulo"><h2 set:html={titulo('log')} /></div>
         <ul class="logros">{l.map((f) => (
           <li>
             <Image src={f.data.foto.archivo} alt="" width={560} height={350} fit="cover" />
@@ -104,8 +108,8 @@ const REVISAR = [
       </section>
 
       <section class="ancho" id="habilidades">
-        <div class="titulo"><h2><span class="uno">{T.hab[0][i]}</span>{i !== 'ja' && ' '}<span class="dos">{T.hab[1][i]}</span></h2></div>
-        <ul class="habilidades">{HABILIDADES.map(([n, v]) => <li class:list={[!v && 'sin']}><Pixel nombre={n} lado={64} />{n}{v && <span class={v}>{NIVEL[v]![i]}</span>}</li>)}</ul>
+        <div class="titulo"><h2 set:html={titulo('hab')} /></div>
+        <ul class="habilidades">{HABILIDADES.map((n) => <li><Logo nombre={n} class="en-limpio" /><Logo nombre={n} pixel class="en-pixel" />{n}</li>)}</ul>
       </section>
     </main>
     <footer class="ancho"><p>{p.nombre[i]}</p><ul><li><a href={`mailto:${p.correo}`}>{p.correo}</a></li>{p.redes.map((r) => <li><a href={r.url}>{r.nombre}</a></li>)}</ul></footer>

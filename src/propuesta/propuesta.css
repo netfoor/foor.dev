@@ -11,7 +11,6 @@
 }
 [data-tema='claro'] { color-scheme: light; }
 [data-tema='oscuro'] { color-scheme: dark; }
-[data-noche='azul'] { --fondo: light-dark(#fcfcfb, #0f172a); --tenue: light-dark(#5c6066, #a3afc2); }
 [data-estacion='primavera'] { --estacion: light-dark(#bb3f68, #f5a9c1); }
 [data-estacion='verano'] { --estacion: light-dark(#0b7780, #74d8de); }
 [data-estacion='otono'] { --estacion: light-dark(#bb400f, #ff9163); }
@@ -56,15 +55,13 @@ header nav { display: flex; gap: 1.75rem; }
 .sol, [data-tema-boton][aria-pressed='true'] .luna { display: none; }
 [data-tema-boton][aria-pressed='true'] .sol { display: block; }
 
-.heroe { position: relative; margin-top: -4.4rem; padding: 7.5rem 0 17rem; min-height: min(56rem, 100svh - 2.4rem); display: grid; align-content: center; isolation: isolate; overflow: hidden; }
+.heroe { position: relative; margin-top: -4.4rem; padding: 5.5rem 0 12rem; min-height: min(56rem, 100svh - 5.2rem); display: grid; align-content: center; isolation: isolate; overflow: hidden; }
 .heroe canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; }
 .heroe > div { display: grid; justify-items: center; text-align: center; gap: 1.15rem; }
 .heroe img { width: 7.5rem; height: 7.5rem; border-radius: 50%; object-fit: cover; object-position: top; }
 .frase { font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); line-height: 1.5; max-width: 36rem; color: var(--tenue); text-wrap: balance; }
 .papel { font-weight: 500; }
 .acciones { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 1.75rem; margin-top: 1.1rem; }
-.boton { display: inline-flex; align-items: center; gap: .55rem; padding: .7rem 1.35rem; border-radius: .55rem; background: var(--tinta); color: var(--fondo); font-weight: 550; }
-.boton:hover { background: var(--estacion); color: var(--fondo); }
 .sekki { position: absolute; top: 7rem; right: max(1.25rem, 50vw - 35rem); display: flex; gap: .5rem; writing-mode: vertical-rl; align-items: start; font-size: .8rem; color: var(--tenue); }
 .sekki b { font: 500 1.5rem/1 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', serif; letter-spacing: .15em; color: var(--estacion); }
 .sekki [data-glosa]:not(:lang(ja)) { letter-spacing: .02em; }
@@ -78,12 +75,11 @@ main > section:not(.heroe) { padding-block: clamp(4.5rem, 9vw, 8rem); }
 .titulo p { color: var(--tenue); max-width: 34rem; text-wrap: balance; }
 .mas { text-align: center; margin-top: 3rem; }
 .mas a { color: var(--azul); font-weight: 500; } .mas a:hover { color: var(--estacion); }
-.pixel { fill: var(--estacion); flex: none; } .pixel .suave { opacity: .34; }
 
 .yo { display: grid; gap: 3rem 5rem; }
 .yo h2 { margin-bottom: 1.5rem; }
 .yo > div > p + p { margin-top: 1rem; }
-.claves { display: grid; gap: 1.6rem; align-content: center; }
+.claves { display: grid; gap: 1.75rem; align-content: center; }
 .claves li { display: grid; grid-template-columns: auto 1fr; gap: 0 1.1rem; align-items: center; }
 .claves p { color: var(--tenue); font-size: .95rem; }
 
@@ -100,11 +96,33 @@ main > section:not(.heroe) { padding-block: clamp(4.5rem, 9vw, 8rem); }
 .logros img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: .6rem; }
 .logros h3 { font-size: 1.3rem; }
 
-.habilidades { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.75rem 1rem; max-width: 50rem; margin-inline: auto; }
-.habilidades li { width: 7.3rem; display: grid; justify-items: center; gap: .55rem; font-size: .95rem; text-align: center; }
-.habilidades span { font-size: .85rem; line-height: 1; }
-.alto { color: var(--azul); } .medio { color: var(--estacion); } .bajo { color: var(--tenue); }
-[data-nivel='no'] .habilidades span, [data-nivel='si'] .sin { display: none; }
+/* Íconos: logos limpios o pixeles con detalle. */
+[data-iconos='limpio'] .en-pixel, [data-iconos='pixel'] .en-limpio { display: none; }
+.logo { width: 1.25em; height: 1.25em; flex: none; fill: currentColor; }
+.logo-pixel { width: 4.5rem; height: 4.5rem; }
+.habilidades { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem 2.5rem; max-width: 50rem; margin-inline: auto; }
+.habilidades li { display: flex; align-items: center; gap: .65rem; color: var(--tenue); font-weight: 500; transition: color .2s; }
+.habilidades li:hover { color: var(--tinta); }
+[data-iconos='pixel'] .habilidades { gap: 2.75rem 1rem; }
+[data-iconos='pixel'] .habilidades li { width: 7.3rem; flex-direction: column; color: var(--tinta); font-weight: 400; }
+.claves .en-limpio { color: var(--tenue); font-size: 1.45rem; line-height: 1; align-self: start; padding-top: .12rem; }
+.claves .logo-pixel { width: 4.5rem; height: 4.5rem; }
+
+/* Títulos: sobrio, con sello o en dos colores. */
+.largo { display: none; }
+[data-titulos='colores'] .largo { display: inline; } [data-titulos='colores'] .corto { display: none; }
+.sello { display: none; width: 1.55em; height: 1.55em; place-items: center; border-radius: .2em; background: #c8382b; color: #fff8f0; font: 600 .42em/1 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Noto Serif JP', serif; letter-spacing: 0; }
+[data-titulos='sello'] h2 { display: inline-flex; align-items: center; gap: .32em; }
+[data-titulos='sello'] .sello { display: inline-grid; }
+
+/* Enlaces: chips con logo, o botón principal con dos enlaces. */
+.acciones a { display: inline-flex; align-items: center; gap: .55rem; color: var(--tenue); font-weight: 500; }
+.acciones a:hover { color: var(--tinta); }
+[data-enlaces='chips'] .acciones { gap: .6rem; }
+[data-enlaces='chips'] .acciones a { padding: .45rem .85rem; border: 1px solid light-dark(#17181a26, #ffffff24); border-radius: .5rem; background: var(--fondo); font-size: .95rem; }
+[data-enlaces='chips'] .acciones a:hover { border-color: var(--tenue); }
+[data-enlaces='boton'] .acciones a:first-child { padding: .7rem 1.35rem; border-radius: .55rem; background: var(--tinta); color: var(--fondo); }
+[data-enlaces='boton'] .acciones a:first-child:hover { background: var(--estacion); }
 
 footer { padding-block: 3rem 4rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; font-size: .95rem; color: var(--tenue); }
 footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
@@ -114,9 +132,11 @@ footer ul { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
   .heroe { margin-top: -7rem; padding: 8.5rem 0 12rem; }
   .sekki { top: 7.2rem; } .sekki b { font-size: 1.2rem; } .sekki [data-glosa] { display: none; }
   .pausa { bottom: 1.6rem; right: .5rem; }
-  .habilidades { gap: 2.25rem .25rem; } .habilidades li { width: 6.4rem; }
+  [data-iconos='pixel'] .habilidades { gap: 2.25rem .25rem; } [data-iconos='pixel'] .habilidades li { width: 6.4rem; }
 }
 @media (min-width: 48rem) {
   .yo { grid-template-columns: 1.15fr 1fr; }
   .logros li { grid-template-columns: 15rem 1fr; }
 }
+
+.habilidades li { text-align: center; }

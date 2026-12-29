@@ -1,7 +1,7 @@
 import { montar } from './escena.ts';
 
 const html = document.documentElement;
-const escena = montar(document.querySelector('canvas')!, document.querySelector('[data-tapa]'));
+const escena = montar(document.querySelector('canvas')!, [...document.querySelectorAll<HTMLElement>('[data-tapa]')]);
 const oscuro = () => (html.dataset.tema ? html.dataset.tema === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches);
 
 // Los 24 periodos del calendario solar japonés (fechas aproximadas: varían un día según el año).
@@ -19,12 +19,11 @@ const PERIODOS: [string, string, Record<string, string>][] = [
   ['11-07', '立冬', { es: 'comienza el invierno', en: 'start of winter', ja: 'りっとう' }], ['11-22', '小雪', { es: 'nieve menor', en: 'lesser snow', ja: 'しょうせつ' }],
   ['12-07', '大雪', { es: 'nieve mayor', en: 'greater snow', ja: 'たいせつ' }], ['12-22', '冬至', { es: 'solsticio de invierno', en: 'winter solstice', ja: 'とうじ' }],
 ];
-const deHoy = html.dataset.estacion;
 function periodo() {
   const e = html.dataset.estacion!;
   const f = new Date();
   const hoy = `${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
-  const dia = new URLSearchParams(location.search).has('estacion') || e !== deHoy ? { primavera: '04-06', verano: '07-08', otono: '10-24', invierno: '12-23' }[e]! : hoy;
+  const dia = e !== html.dataset.auto ? { primavera: '04-06', verano: '07-08', otono: '10-24', invierno: '12-23' }[e]! : hoy;
   const p = PERIODOS.filter(([d]) => d <= dia).at(-1) ?? PERIODOS.at(-1)!;
   document.querySelector('[data-kanji]')!.textContent = p[1];
   document.querySelector('[data-glosa]')!.textContent = p[2][html.lang]!;
@@ -43,7 +42,7 @@ const guardar = (k: string, v: string) => { try { localStorage.setItem(k, v); } 
 for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-pon]')) b.addEventListener('click', () => {
   const [k, v] = b.dataset.pon!.split('=') as [string, string];
   html.dataset[k] = v;
-  if (k === 'noche') { guardar(k, v); html.dataset.tema = 'oscuro'; guardar('tema', 'oscuro'); }
+  try { sessionStorage.setItem(`p-${k}`, v); } catch { /* sin almacenamiento */ }
   marcar(); escena.rehacer();
 });
 document.querySelector('[data-tema-boton]')!.addEventListener('click', () => {
