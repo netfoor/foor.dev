@@ -13,6 +13,7 @@ const aviso: Texto = { es: 'Esta página no existe. Ir al inicio', en: 'This pag
     <meta name="robots" content="noindex" />
     <script is:inline src="/tema.js"></script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body class="suelta"><main class="ancho"><h1>404</h1><ul class="enlaces">{IDIOMAS.map((i) => <li><a href={`/${i}/`} lang={i}>{aviso[i]}</a></li>)}</ul></main></body>
 </html>

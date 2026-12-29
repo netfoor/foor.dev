@@ -2,7 +2,7 @@
 // Lucide (ISC). Siempre decorativo: la palabra va al lado. Nada de emojis en el sitio.
 interface Props { nombre: string }
 const { nombre } = Astro.props;
-const todos = import.meta.glob<string>('/node_modules/lucide-static/icons/{badge-check,sun,moon,pause,trophy,medal,plane,arrow-left,arrow-right,arrow-up-right,award,briefcase,code,cpu,globe,graduation-cap,hammer,languages,mail,play,users,book-open,calendar,circle-check,flask-conical}.svg', { query: '?raw', import: 'default', eager: true });
+const todos = import.meta.glob<string>('/node_modules/lucide-static/icons/{x,badge-check,sun,moon,pause,trophy,medal,plane,arrow-left,arrow-right,arrow-up-right,award,briefcase,code,cpu,globe,graduation-cap,hammer,languages,mail,play,users,book-open,calendar,circle-check,flask-conical}.svg', { query: '?raw', import: 'default', eager: true });
 const svg = todos[`/node_modules/lucide-static/icons/${nombre}.svg`];
 if (!svg) throw new Error(`Falta el ícono ${nombre} en la lista de Icono.astro`);
 const dentro = svg.replace(/^[\s\S]*?<svg[\s\S]*?>/, '').replace(/<\/svg>\s*$/, '');

@@ -9,6 +9,7 @@ entradas:
       es: Aplicaciones serverless en AWS, con integración continua en GitHub Actions e infraestructura como código.
       en: Serverless applications on AWS, with continuous integration in GitHub Actions and infrastructure as code.
       ja: AWS上のサーバーレスアプリケーションを開発。GitHub Actionsによる継続的インテグレーションと、コードによるインフラ管理を行っています。
+    escudo: ../medios/escudos/ajolote.webp
   - tipo: experiencia
     inicio: "2025-05"
     fin: "2025-08"
@@ -51,6 +52,8 @@ entradas:
       es: Inicié la comunidad con un grupo de compañeros y un profesor. Hoy la dirige un nuevo equipo.
       en: I started the community with a group of classmates and a professor. A new team leads it today.
       ja: 仲間の学生と教員とともにコミュニティを立ち上げました。現在は新しいチームが運営しています。
+    escudo: ../medios/escudos/aws-puebla.webp
+    url: https://awspuebla.foor.dev
   - tipo: comunidad
     inicio: "2025-02"
     titulo: { es: Conferencista en la Universidad Tecnológica de Puebla, en: Speaker at Universidad Tecnológica de Puebla, ja: プエブラ工科大学で講演 }

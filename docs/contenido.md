@@ -37,7 +37,11 @@ El español es el original. `sello` guarda una huella del texto en español que 
 
 ## Escudos y credenciales
 
-En `src/contenido/trayectoria.yaml`, `escudo` lleva el logo de la institución o la insignia del curso; sin él sale un ícono. Las entradas `tipo: curso` forman las credenciales de la portada y de Sobre mí, y `url` apunta a su comprobante público en Credly. Los logos y las insignias son de sus titulares y solo identifican a la institución o al curso.
+En `src/contenido/trayectoria.yaml`, `escudo` lleva el logo de la institución, en gris y sin fondo como los de las herramientas, o la insignia del curso; sin él sale un ícono. Las entradas `tipo: curso` forman las credenciales de la portada y de Sobre mí, y `url` apunta a su comprobante público en Credly. Los logos y las insignias son de sus titulares y solo identifican a la institución o al curso.
+
+## Galería
+
+`src/contenido/galeria.yaml` ordena las fotos por grupo; cada una lleva su pie en los tres idiomas. Se preparan con `npm run medios -- foto <origen> galeria/<nombre>`.
 
 ## Reglas
 

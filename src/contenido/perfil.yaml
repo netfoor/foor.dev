@@ -1,4 +1,4 @@
-sello: "09e1dd10aa12"
+sello: "3ee83faab66e"
 nombre: { es: Fortino Romero Mantilla, en: Fortino Romero Mantilla, ja: フォルティーノ・ロメロ・マンティーヤ }
 papel:
   es: Estudiante de ingeniería de software en Puebla, México
@@ -65,6 +65,6 @@ idiomas:
   - idioma: { es: Español, en: Spanish, ja: スペイン語 }
     nivel: { es: nativo, en: native, ja: 母語 }
   - idioma: { es: Inglés, en: English, ja: 英語 }
-    nivel: { es: intermedio alto, en: upper intermediate, ja: 中上級 }
+    nivel: { es: "B1, B2 al hablar (Oxford, 2025)", en: "B1, B2 in speaking (Oxford, 2025)", ja: B1、スピーキングはB2（Oxford、2025年） }
   - idioma: { es: Japonés, en: Japanese, ja: 日本語 }
     nivel: { es: principiante, en: beginner, ja: 初級 }

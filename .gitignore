@@ -13,5 +13,6 @@ public/videos/
 *.tfstate
 *.tfstate.*
 *.tfvars
+!infra/sin-dominio.tfvars
 tfplan
 *.tfplan

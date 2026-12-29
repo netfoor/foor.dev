@@ -1,0 +1,29 @@
+sello: "4216ca29d055"
+grupos:
+  - titulo: { es: Formación en Osaka, en: Training in Osaka, ja: 大阪での研修 }
+    fotos:
+      - { archivo: ../medios/galeria/robot-saludo.webp, pie: { es: Con un robot humanoide en Mirai Innovation, en: With a humanoid robot at Mirai Innovation, ja: Mirai Innovationでヒューマノイドロボットと } }
+      - { archivo: ../medios/galeria/robot-aula.webp, pie: { es: Armando un robot con una compañera, en: Building a robot with a classmate, ja: 研修仲間とロボットを組み立てる様子 } }
+      - { archivo: ../medios/galeria/realidad-virtual.webp, pie: { es: Práctica de realidad virtual, en: Virtual reality practice, ja: バーチャルリアリティの実習 } }
+      - { archivo: ../medios/galeria/presentacion-equipo.webp, pie: { es: Presentación en equipo, en: Team presentation, ja: チームでの発表 } }
+      - { archivo: ../medios/galeria/manos-roboticas.webp, pie: { es: Piezas y circuitos de un robot en el laboratorio, en: Robot parts and circuits in the lab, ja: 研究室にあったロボットの部品と回路 } }
+      - { archivo: ../medios/galeria/practica-iot.webp, pie: { es: Práctica de internet de las cosas, en: Internet of things practice, ja: IoTの実習 } }
+      - { archivo: ../medios/galeria/grupo-mirai.webp, pie: { es: El grupo del programa, en: The program group, ja: 研修プログラムの参加者一同 } }
+  - titulo: { es: Retos y comunidad, en: Challenges and community, ja: コンテストとコミュニティ }
+    fotos:
+      - { archivo: ../medios/galeria/premio-estatal.webp, pie: { es: "Premio Estatal de la Juventud, 2026", en: "State Youth Award, 2026", ja: プエブラ州青年賞（2026年） } }
+      - { archivo: ../medios/galeria/hack-morelos.webp, pie: { es: Presentando en un hackathon en Morelos, en: Presenting at a hackathon in Morelos, ja: モレロス州のハッカソンで発表 } }
+      - { archivo: ../medios/galeria/hack-morelos-equipo.webp, pie: { es: Con el equipo en el hackathon de Morelos, en: With the team at the Morelos hackathon, ja: モレロス州のハッカソンにて、チームのメンバーと } }
+      - { archivo: ../medios/galeria/hack-puebla.webp, pie: { es: Hackathon del Tec de Monterrey en Puebla, en: Tec de Monterrey hackathon in Puebla, ja: プエブラで開かれたモンテレイ工科大学のハッカソン } }
+      - { archivo: ../medios/galeria/hack-cdmx.webp, pie: { es: Hackathon en la Ciudad de México, en: Hackathon in Mexico City, ja: メキシコシティのハッカソン } }
+      - { archivo: ../medios/galeria/charla-utp.webp, pie: { es: "Charla en la Universidad Tecnológica de Puebla, 2025", en: "Talk at Universidad Tecnológica de Puebla, 2025", ja: プエブラ工科大学での講演（2025年） } }
+      - { archivo: ../medios/galeria/amazon-mx.webp, pie: { es: En las oficinas de Amazon México, en: At the Amazon Mexico offices, ja: Amazonメキシコのオフィスにて } }
+      - { archivo: ../medios/galeria/lideres-aws.webp, pie: { es: Encuentro de líderes de AWS User Groups de México, en: Meetup of AWS User Group leaders from Mexico, ja: メキシコのAWS User Groupリーダーの集まり } }
+  - titulo: { es: "Japón, 2024", en: "Japan, 2024", ja: 日本（2024年） }
+    fotos:
+      - { archivo: ../medios/galeria/castillo-osaka.webp, pie: { es: Castillo de Osaka, en: Osaka Castle, ja: 大阪城 } }
+      - { archivo: ../medios/galeria/fushimi-inari.webp, pie: { es: "Fushimi Inari, Kioto", en: "Fushimi Inari, Kyoto", ja: 京都・伏見稲荷大社 } }
+      - { archivo: ../medios/galeria/shinsekai.webp, pie: { es: "Shinsekai, Osaka", en: "Shinsekai, Osaka", ja: 大阪・新世界 } }
+      - { archivo: ../medios/galeria/calles-kioto.webp, pie: { es: Calles de Kioto, en: Streets of Kyoto, ja: 京都の街並み } }
+      - { archivo: ../medios/galeria/tokio.webp, pie: { es: Tokio desde la Torre de Tokio, en: Tokyo from Tokyo Tower, ja: 東京タワーからの眺め } }
+      - { archivo: ../medios/galeria/asakusa.webp, pie: { es: "Asakusa, Tokio", en: "Asakusa, Tokyo", ja: 東京・浅草 } }

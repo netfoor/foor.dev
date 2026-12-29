@@ -86,4 +86,12 @@ const perfil = defineCollection({
   }),
 });
 
-export const collections = { logros, proyectos, trayectoria, perfil };
+const galeria = defineCollection({
+  loader: glob({ pattern: 'galeria.yaml', base: './src/contenido' }),
+  schema: ({ image }) => z.strictObject({
+    sello: z.string(),
+    grupos: z.array(z.strictObject({ titulo: texto, fotos: z.array(z.strictObject({ archivo: image(), pie: texto })).min(1) })),
+  }),
+});
+
+export const collections = { galeria, logros, proyectos, trayectoria, perfil };

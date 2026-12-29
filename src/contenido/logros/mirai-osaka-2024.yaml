@@ -1,4 +1,4 @@
-sello: "391d66fa13f0"
+sello: "26afd9b3d8ae"
 fecha: "2024-12"
 destacado: true
 orden: 2
@@ -34,3 +34,7 @@ videos:
     id: vDaMqDtjPWE
     titulo: { es: Presentación publicada por Mirai Innovation, en: Introduction published by Mirai Innovation, ja: Mirai Innovationが公開した紹介動画 }
     portada: ../../medios/mirai-2024/video.webp
+  - tipo: youtube
+    id: OW_GfpqfAU8
+    titulo: { es: Felicitación de la Universidad Tecnológica de Puebla, en: Congratulations from Universidad Tecnológica de Puebla (in Spanish), ja: プエブラ工科大学からのお祝い動画（スペイン語） }
+    portada: ../../medios/mirai-2024/video-utp.webp

@@ -3,7 +3,7 @@ import { logros, proyectos } from '../lib/contenido.ts';
 import { IDIOMAS } from '../lib/idiomas.ts';
 
 export const GET: APIRoute = async ({ site }) => {
-  const rutas = ['', 'about/', 'projects/', 'achievements/',
+  const rutas = ['', 'about/', 'projects/', 'achievements/', 'photos/',
     ...(await proyectos()).map((f) => `projects/${f.id}/`), ...(await logros()).map((f) => `achievements/${f.id}/`)];
   const url = (i: string, r: string) => new URL(`/${i}/${r}`, site).href;
   const entradas = rutas.flatMap((r) => IDIOMAS.map((i) =>

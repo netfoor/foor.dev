@@ -23,7 +23,7 @@ const tituloPagina = titulo ? `${titulo} | ${nombre}` : `${nombre} | ${p.papel[i
 const texto = descripcion ?? p.descripcion[idioma];
 const abs = (r: string) => new URL(r, Astro.site).href;
 const compartir = await getImage({ src: imagen ?? p.foto, width: 1200, height: 630, fit: 'cover', position: imagen ? 'centre' : 'top', format: 'jpg' });
-const secciones = [['about/', t('sobreMi')], ['projects/', t('proyectos')], ['achievements/', t('logros')]] as const;
+const secciones = [['about/', t('sobreMi')], ['projects/', t('proyectos')], ['achievements/', t('logros')], ['photos/', t('fotos')]] as const;
 const LOCAL = { es: 'es_MX', en: 'en_US', ja: 'ja_JP' };
 const persona = {
   '@context': 'https://schema.org', '@type': 'Person', name: p.nombre.es, alternateName: p.nombre.ja, url: abs('/'),
@@ -42,6 +42,7 @@ const persona = {
     {IDIOMAS.map((i) => <link rel="alternate" hreflang={i} href={abs(`/${i}/${ruta}`)} />)}
     <link rel="alternate" hreflang="x-default" href={abs(`/en/${ruta}`)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline src="/tema.js"></script>
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />

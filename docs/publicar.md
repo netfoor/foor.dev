@@ -12,7 +12,7 @@ GitHub Actions construye y prueba cada PR. En `main` publica solo si la variable
    cd infra
    export AWS_PROFILE=fortino-ubuntu
    terraform init -backend-config=backend.hcl
-   terraform apply -var dominio=null
+   terraform apply -var-file=sin-dominio.tfvars
    ```
 
    La función de CloudFront redirige la raíz a `foor.dev`; en esta etapa se entra directo a `/es/`, `/en/` o `/ja/`.
@@ -27,7 +27,7 @@ Un dominio no puede estar en dos distribuciones de CloudFront a la vez, así que
 3. `terraform apply`.
 4. En Cloudflare, apuntar `foor.dev` y `www` a `terraform output dns_sitio`, sin proxy (nube gris).
 
-Para volver atrás: quitar los alias con `terraform apply -var dominio=null`, agregar otra vez el dominio en Amplify y restaurar los registros anteriores.
+Para volver atrás: quitar los alias con `terraform apply -var-file=sin-dominio.tfvars`, agregar otra vez el dominio en Amplify y restaurar los registros anteriores.
 
 ## Dependencias
 
